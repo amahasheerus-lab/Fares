@@ -28,6 +28,12 @@ explain_hang() {
   pid=$(adb shell pidof "$pkg" 2> /dev/null | tr -d '\r' || true)
   if [ -n "$pid" ]; then
     timeout 40 adb shell debuggerd -j "$pid" > device-out/hang-threads.txt 2>&1 || true
+    # عينات متتالية: خيط يعمل باستمرار لا تكشف لقطة واحدة ما يشغله.
+    for _ in 1 2 3 4 5 6 7 8; do
+      timeout 20 adb shell debuggerd -j "$pid" 2> /dev/null | grep -m1 -A24 '^"main"' | grep '^  at' | head -12 || true
+      echo "  --"
+    done
+    timeout 20 adb shell dumpsys activity "$pkg/$act" 2> /dev/null | grep -A25 'Looper (main' | cut -c1-220 || true
   else
     echo "لا توجد عملية للتطبيق" | tee device-out/hang-threads.txt
   fi
@@ -59,12 +65,65 @@ device_test() {
   fi
 }
 
+# مركز عنصر في الشاشة الحالية حسب وصفه، من شجرة إتاحة الوصول.
+center() {
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || true
+  adb exec-out cat /sdcard/ui.xml 2> /dev/null | python3 -c '
+import re, sys
+t = sys.stdin.read()
+for n in re.findall(r"<node [^>]*>", t):
+    if "content-desc=\"" + sys.argv[1] in n:
+        a, b, c, d = map(int, re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", n).groups())
+        print((a + c) // 2, (b + d) // 2)
+        break
+' "$1"
+}
+
+frames() { adb shell dumpsys gfxinfo "$pkg" | tr -d '\r' | sed -n 's/^Total frames rendered: //p' | head -1; }
+
+# التطبيق كما يستعمله الطفل، دون أداة اختبار داخل عمليته: لمسة، نصف ضربة، ثم تدوير متكرر.
+# بعد كل تدوير يجب أن تبقى اللوحة وأن يستمر الرسم وأن تبقى العملية نفسها.
+plain_rotation() {
+  local spot before pid i n
+  adb shell pm clear "$pkg" > /dev/null
+  adb shell settings put system accelerometer_rotation 0
+  adb shell settings put system user_rotation 0
+  adb shell am start -W -n "$pkg/$act" > /dev/null
+  sleep 3
+  spot=$(center "ابدأ بحرف الباء")
+  [ -n "$spot" ] || { echo "FAILED: لم يظهر زر البداية"; return 1; }
+  # shellcheck disable=SC2086
+  adb shell input tap $spot
+  sleep 4
+  pid=$(adb shell pidof "$pkg" | tr -d '\r')
+  for i in $(seq 1 12); do
+    spot=$(center "لوحة كتابة حرف")
+    [ -n "$spot" ] || { echo "FAILED: اختفت اللوحة قبل التدوير $i"; return 1; }
+    # shellcheck disable=SC2086
+    adb shell input swipe $spot ${spot% *} $((${spot#* } + 60)) 200
+    adb shell settings put system user_rotation $((i % 2))
+    sleep 1
+    before=$(frames)
+    sleep 2
+    n=$(($(frames) - before))
+    echo "plain rotation $i: frames in 2s = $n"
+    if [ "$n" -lt 10 ] || [ "$(adb shell pidof "$pkg" | tr -d '\r')" != "$pid" ]; then
+      explain_hang "تدوير التطبيق دون أداة اختبار، المحاولة $i" || true
+      return 1
+    fi
+  done
+  adb shell settings put system user_rotation 0
+  echo "PLAIN ROTATION OK"
+}
+
 suite=0
 device_test device-out/instrumentation.txt 3 180 || suite=1
 # قبل الحكم وقبل pm clear الذي يمسح اللقطات.
 adb pull "/sdcard/Android/data/$pkg/files/shots" device-out/shots || true
 adb logcat -d -s AndroidRuntime:E Fares:W > device-out/errors.txt
 [ "$suite" -eq 0 ]
+
+plain_rotation
 
 # الدوران أهم حالة لحفظ عمل الطفل وقد علق مرتين على التابلت، فيُكرر للتأكد من ثباته.
 for i in 1 2 3 4 5 6; do
