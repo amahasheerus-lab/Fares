@@ -122,6 +122,37 @@ fun boardBox(letter: Letter): Box {
     return Box(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
 }
 
+/** أقرب موضع فارغ إلى وسط الحرف تستقر فيه صورة الكلمة دون أن تغطي حبرًا أو نقطة. */
+fun restSpot(letter: Letter): Pt {
+    val box = boardBox(letter)
+    val body = letter.tracks.bounds()
+    val mid = Pt((body.left + body.right) / 2, (body.top + body.bottom) / 2)
+    val half = INK_WIDTH * SCENE_SIDE / 2
+    val samples = letter.tracks.strokes.flatMap { it.samples }
+    // أقل مسافة بين حافة الصورة وحافة الحبر أو النقاط.
+    fun gap(p: Pt) = min(samples.minOf(p::dist) - INK_WIDTH / 2, letter.tracks.dots.minOfOrNull { p.dist(it.center) - DOT_RADIUS } ?: Float.MAX_VALUE) - half
+    var best = mid
+    var score = Float.NEGATIVE_INFINITY
+    var y = box.top + half
+    while (y <= box.bottom - half) {
+        var x = box.left + half
+        while (x <= box.right - half) {
+            val p = Pt(x, y)
+            val v = min(gap(p), 0f) * 100f - p.dist(mid)
+            if (v > score) {
+                score = v
+                best = p
+            }
+            x += 20f
+        }
+        y += 20f
+    }
+    return best
+}
+
+/** ضلع صورة المشهد بوحدة عرض الحبر. */
+private const val SCENE_SIDE = 2.3f
+
 private fun StrokePath.toPath(t: BoardTransform, from: Int = 0, to: Int = lastIndex) = Path().apply {
     for (i in from..to) {
         val p = t.toView(samples[i])
@@ -147,6 +178,7 @@ fun LetterBoard(
     val pulse by loop.animateFloat(0f, 1f, infiniteRepeatable(tween(1100), RepeatMode.Reverse), label = "pulse")
     val flow by loop.animateFloat(0f, 1f, infiniteRepeatable(tween(2600, easing = LinearEasing)), label = "flow")
     val scene = remember(state) { Animatable(0f) }
+    val spot = remember(state) { restSpot(state.letter) }
 
     LaunchedEffect(state.celebrating) {
         if (!state.celebrating) scene.snapTo(0f)
@@ -229,6 +261,7 @@ fun LetterBoard(
             },
     ) {
         state.tick
+        drawBackdrop(material, if (calm) 0f else flow)
         val t = BoardTransform(size.width, size.height, 0f, box)
         val w = INK_WIDTH * t.scale
         val s = state.session
@@ -298,7 +331,27 @@ fun LetterBoard(
         // المؤشر بجانب الإصبع لا تحته.
         state.finger?.let { drawBrush(t.toView(it).off(), w, if (state.phase == SessionPhase.STROKES) material.deep else Ink.coralDeep) }
 
-        if (state.celebrating && picture != null) drawScene(state.letter, picture, scene.value, t, w)
+        if (state.celebrating && picture != null) drawScene(state.letter, picture, scene.value, t, w, spot)
+    }
+}
+
+/** أرض المشهد: طبقتان هادئتان من مادة الحرف في أسفل اللوحة، بتباين منخفض لا يزاحم الأثر. */
+private fun DrawScope.drawBackdrop(m: Material, flow: Float) {
+    for ((n, up) in listOf(0.15f, 0.08f).withIndex()) {
+        val y = size.height * (1 - up)
+        val amp = size.height * 0.012f
+        val p = Path().apply {
+            moveTo(0f, size.height)
+            var x = 0f
+            while (x <= size.width + 8f) {
+                val a = (x / size.width * (1.4f + n * 0.8f) + n * 0.4f) * 2 * PI + if (m == Material.WATER) flow * 2 * PI else 0.0
+                lineTo(x, y + amp * sin(a).toFloat())
+                x += 8f
+            }
+            lineTo(size.width, size.height)
+            close()
+        }
+        drawPath(p, m.shine.copy(alpha = 0.32f + 0.16f * n))
     }
 }
 
@@ -391,15 +444,15 @@ private fun DrawScope.stamp(picture: Painter, center: Offset, side: Float, angle
  * نهاية المشهد: الكلمة تتحرك على الحرف الذي كتبه الطفل ثم تستقر بجانبه، ويظل الحرف مقروءًا.
  * [k] من 0 إلى 1 خلال ثانيتين تقريبًا.
  */
-private fun DrawScope.drawScene(letter: Letter, picture: Painter, k: Float, t: BoardTransform, w: Float) {
+private fun DrawScope.drawScene(letter: Letter, picture: Painter, k: Float, t: BoardTransform, w: Float, spot: Pt) {
     val path = letter.tracks.strokes[0]
     val at = (path.lastIndex * k).toInt().coerceIn(0, path.lastIndex)
     val on = t.toView(path.samples[at])
-    val side = w * 2.3f
+    val side = w * SCENE_SIDE
     val dir = path.tangent(at)
     val wave = sin(k * 6 * PI).toFloat()
     val body = letter.tracks.bounds()
-    val centre = t.toView(Pt((body.left + body.right) / 2, (body.top + body.bottom) / 2))
+    val centre = t.toView(spot)
     when (letter.motion) {
         "swim" -> stamp(picture, Offset(on.x, on.y - side * 0.36f + wave * w * 0.06f), side, wave * 5f)
         "drive", "walk" -> {
@@ -411,9 +464,9 @@ private fun DrawScope.drawScene(letter: Letter, picture: Painter, k: Float, t: B
         "hop" -> stamp(picture, Offset(on.x, on.y - side * 0.4f - abs(sin(k * 5 * PI)).toFloat() * w), side, wave * 4f)
         "fly" -> stamp(picture, Offset(on.x, on.y - side * 0.5f - sin(k * PI).toFloat() * w * 0.8f), side, -10f * cos(k * PI).toFloat())
         "rise" -> {
-            val from = t.toView(Pt((body.left + body.right) / 2, body.bottom))
+            val from = t.toView(Pt(spot.x, body.bottom + 120f))
             val e = 1 - (1 - k) * (1 - k)
-            stamp(picture, Offset(centre.x, from.y + (centre.y - from.y) * e), side * (0.6f + 0.5f * e), wave * 4f)
+            stamp(picture, Offset(centre.x, from.y + (centre.y - from.y) * e), side * (0.6f + 0.4f * e), wave * 4f)
         }
         "grow" -> for ((n, f) in listOf(0.2f, 0.5f, 0.8f).withIndex()) {
             val g = ((k - n * 0.2f) / 0.45f).coerceIn(0f, 1f)
@@ -421,12 +474,12 @@ private fun DrawScope.drawScene(letter: Letter, picture: Painter, k: Float, t: B
             val sz = side * 0.8f
             stamp(picture, Offset(p.x, p.y - sz * 0.42f), sz, 0f, g, g)
         }
-        "wave" -> stamp(picture, Offset(centre.x, centre.y - w * 0.3f), side * 1.1f, sin(k * 6 * PI).toFloat() * 16f)
-        "open" -> stamp(picture, Offset(on.x + side * 0.75f, centre.y), side * 1.25f, 0f, 0.4f + 0.6f * min(1f, k * 1.6f), 1f)
+        "wave" -> stamp(picture, centre.off(), side, sin(k * 6 * PI).toFloat() * 16f)
+        "open" -> stamp(picture, centre.off(), side, 0f, 0.4f + 0.6f * min(1f, k * 1.6f), 1f)
         else -> {
             val b = min(1f, k * 2.2f)
             val over = 1f + 0.18f * sin(min(1f, k * 1.5f) * 3 * PI).toFloat() * (1 - k)
-            stamp(picture, Offset(centre.x, centre.y - w * 0.2f), side * 1.1f * b, 0f, over, 2f - over)
+            stamp(picture, centre.off(), side * b, 0f, over, 2f - over)
         }
     }
 }

@@ -75,23 +75,23 @@ class AppModel(app: Application, private val saved: SavedStateHandle) : AndroidV
 
     fun open(s: Screen) {
         speaker.hush()
-        setStack(if (s == Screen.Home) listOf(s) else stack + s)
+        navigate(if (s == Screen.Home) listOf(s) else stack + s)
     }
 
     /** ينتقل بين الحروف دون تراكم شاشات. */
     fun swap(s: Screen) {
         speaker.hush()
-        setStack(stack.dropLast(1) + s)
+        navigate(stack.dropLast(1) + s)
     }
 
     fun back(): Boolean {
         if (stack.size <= 1) return false
         speaker.hush()
-        setStack(stack.dropLast(1))
+        navigate(stack.dropLast(1))
         return true
     }
 
-    private fun setStack(s: List<Screen>) {
+    private fun navigate(s: List<Screen>) {
         stack = s
         saved[STACK] = s.joinToString("/") { it.code }
     }

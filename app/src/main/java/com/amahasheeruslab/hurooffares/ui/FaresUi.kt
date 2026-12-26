@@ -126,7 +126,7 @@ fun HomeScreen(model: AppModel) {
             val start: @Composable (Modifier) -> Unit = { m ->
                 Paper(
                     { model.open(Screen.Lesson(target.id)) },
-                    if (last == null) "ابدأ بحرف ${plain(target.name)}" else "تابع حرف ${plain(target.name)}",
+                    if (last == null) "ابدأ بحرف ${target.theName()}" else "تابع حرف ${target.theName()}",
                     m, Ink.sea, Ink.seaDeep, 36.dp,
                 ) {
                     Row(
@@ -143,14 +143,15 @@ fun HomeScreen(model: AppModel) {
                     }
                 }
             }
+            val low = sp.wide && sp.height < 420.dp
             val few = if (sp.short >= 400.dp) 5 else 4
             val mini: @Composable (Modifier) -> Unit = { m ->
-                Column(m, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(m, verticalArrangement = Arrangement.spacedBy(if (low) 10.dp else 12.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         for (k in 1..few) {
                             val l = order[(from + k) % order.size]
-                            Paper({ model.open(Screen.Lesson(l.id)) }, "حرف ${plain(l.name)}", Modifier.weight(1f).height(72.dp), corner = 20.dp) {
-                                Glyph(l.glyph, 34.sp)
+                            Paper({ model.open(Screen.Lesson(l.id)) }, "حرف ${l.theName()}", Modifier.weight(1f).height(if (low) 64.dp else 72.dp), corner = 20.dp) {
+                                Glyph(l.glyph, if (low) 30.sp else 34.sp)
                             }
                         }
                     }
@@ -161,17 +162,17 @@ fun HomeScreen(model: AppModel) {
                 }
             }
             if (sp.wide) {
-                Row(Modifier.fillMaxSize().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = if (low) 2.dp else 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(
-                        Modifier.weight(1.15f).verticalScroll(rememberScrollState()).padding(8.dp),
+                        Modifier.weight(1.15f).verticalScroll(rememberScrollState()).padding(horizontal = 8.dp, vertical = if (low) 4.dp else 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(if (low) 8.dp else 14.dp),
                     ) {
                         Title()
-                        start(Modifier.heightIn(min = 104.dp))
+                        start(Modifier.heightIn(min = if (low) 84.dp else 104.dp))
                         mini(Modifier.widthIn(max = 480.dp))
                     }
-                    FoalButton(model, Modifier.weight(0.85f).fillMaxHeight())
+                    FoalButton(model, Modifier.weight(0.85f).fillMaxHeight().padding(top = 60.dp))
                 }
             } else {
                 Column(
@@ -179,7 +180,8 @@ fun HomeScreen(model: AppModel) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Spacer(Modifier.height(if (sp.height > 700.dp) 56.dp else 12.dp))
-                    Title()
+                    // باب الكبار في الزاوية المقابلة، فينحاز العنوان إلى اليمين على الشاشات القصيرة.
+                    Title(if (sp.height > 700.dp) Modifier else Modifier.align(Alignment.Start))
                     FoalButton(model, Modifier.weight(1f))
                     start(Modifier.heightIn(min = 104.dp))
                     Spacer(Modifier.height(20.dp))
@@ -193,9 +195,9 @@ fun HomeScreen(model: AppModel) {
 }
 
 @Composable
-private fun Title() = Text(
+private fun Title(modifier: Modifier = Modifier) = Text(
     "حروف فارس",
-    Modifier.semantics { heading() },
+    modifier.semantics { heading() },
     style = MaterialTheme.typography.headlineMedium.copy(fontSize = 34.sp, lineHeight = 46.sp),
 )
 
@@ -212,7 +214,7 @@ private fun FoalButton(model: AppModel, modifier: Modifier) {
 
 @Composable
 private fun SideButton(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, onClick: () -> Unit) =
-    Paper(onClick, text, modifier.heightIn(min = 68.dp)) {
+    Paper(onClick, text, modifier.heightIn(min = 64.dp)) {
         Row(
             Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -267,7 +269,10 @@ fun LibraryScreen(model: AppModel) {
     val big = LocalDensity.current.fontScale > 1.3f
     WithSpace(Modifier.safe()) { sp ->
         Column {
-            TopBar("كل الحروف", { model.back() }) { SideButton("اسم فارس", Icons.pencil, Modifier) { model.open(Screen.Name) } }
+            TopBar("كل الحروف", { model.back() }) {
+                if (sp.width < 380.dp || big) IconPaper(Icons.pencil, "اسم فارس", { model.open(Screen.Name) }, tint = Ink.sea)
+                else SideButton("اسم فارس", Icons.pencil, Modifier) { model.open(Screen.Name) }
+            }
             LazyVerticalGrid(
                 GridCells.Adaptive(if (sp.tablet) 132.dp else if (big) 104.dp else 80.dp),
                 contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 24.dp),
@@ -276,7 +281,7 @@ fun LibraryScreen(model: AppModel) {
             ) {
                 items(Catalog.letters, key = { it.id }) { l ->
                     val p = model.book[l.id]
-                    Paper({ model.open(Screen.Lesson(l.id)) }, "حرف ${plain(l.name)}. ${marksText(p)}", corner = 22.dp) {
+                    Paper({ model.open(Screen.Lesson(l.id)) }, "حرف ${l.theName()}. ${marksText(p)}", corner = 22.dp) {
                         Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                             Glyph(l.glyph, if (sp.tablet) 58.sp else 40.sp)
                             Marks(p)

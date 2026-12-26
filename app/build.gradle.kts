@@ -67,7 +67,11 @@ android {
     testOptions.unitTests {
         isIncludeAndroidResources = true
         all {
+            it.maxParallelForks = 2
             it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+            // المرآة الرسمية نفسها المستعملة في settings.gradle.kts.
+            it.systemProperty("robolectric.dependency.repo.id", "central-mirror")
+            it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
             it.maxHeapSize = "3g"
         }
     }

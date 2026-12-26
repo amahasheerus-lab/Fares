@@ -11,8 +11,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -46,6 +48,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.amahasheeruslab.hurooffares.AppModel
@@ -109,11 +112,13 @@ fun LessonScreen(model: AppModel, letter: Letter) {
         val target = letter.dotFamily.let { f ->
             if (stage != Stage.DOTS || f.isEmpty()) letter else Catalog[f[(f.indexOf(letter.id) + maxOf(dotTurn, 0)) % f.size]]
         }
+        // في الوضع الرأسي صف سفلي واحد: أدوات المساعدة أثناء النشاط ثم أزرار المتابعة بعده.
+        val foot = if (sp.wide) 0.dp else 82.dp
         val header: @Composable (Modifier) -> Unit = { m -> LessonCard(model, target, stage, done, m) }
         val actions: @Composable (Modifier) -> Unit = { m ->
             AnimatedVisibility(done, m, enter = fadeIn(), exit = fadeOut()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconPaper(Icons.again, "مرة أخرى", { proceed { go(stage) } })
+                    if (!sp.wide) IconPaper(Icons.again, "مرة أخرى", { proceed { go(stage) } })
                     val step = when (stage) {
                         Stage.TRACE, Stage.SOUNDS -> Stage.FIND
                         Stage.LIGHT -> Stage.FREE
@@ -121,8 +126,8 @@ fun LessonScreen(model: AppModel, letter: Letter) {
                         else -> null
                     }
                     if (step != null) WideButton(step.label, step.icon, { proceed { go(step) } }, Modifier.weight(1f))
-                    else WideButton("حرف ${plain(nextLetter.name)}", Icons.next, { proceed { model.swap(Screen.Lesson(nextLetter.id)) } }, Modifier.weight(1f))
-                    IconPaper(Icons.home, "إلى البيت", { model.open(Screen.Home) })
+                    else WideButton("حرف ${nextLetter.theName()}", Icons.next, { proceed { model.swap(Screen.Lesson(nextLetter.id)) } }, Modifier.weight(1f))
+                    if (!sp.wide) IconPaper(Icons.home, "إلى البيت", { model.open(Screen.Home) })
                 }
             }
         }
@@ -130,14 +135,14 @@ fun LessonScreen(model: AppModel, letter: Letter) {
             Box(m) {
                 androidx.compose.runtime.key(letter.id, stage, round) {
                     when (stage) {
-                        Stage.TRACE, Stage.LIGHT -> TraceStage(model, letter, stage, round, done) { helped, token ->
+                        Stage.TRACE, Stage.LIGHT -> TraceStage(model, letter, stage, round, done, foot) { helped, token ->
                             finish(if (stage == Stage.TRACE) Activity.TRACE else Activity.TRACE_LIGHT, helped, token, letter.id)
                         }
-                        Stage.FREE -> FreeStage(model, letter) { finish(Activity.FREE, false, it, letter.id) }
-                        Stage.SOUNDS -> SoundsStage(model, letter, sp) { finish(Activity.LISTEN_ONLY, false, it, letter.id) }
-                        Stage.FIND -> FindStage(model, letter, done) { helped, token -> finish(Activity.RECOGNIZE, helped, token, letter.id) }
+                        Stage.FREE -> FreeStage(model, letter, foot) { finish(Activity.FREE, false, it, letter.id) }
+                        Stage.SOUNDS -> SoundsStage(model, letter, sp, if (done) foot else 0.dp) { finish(Activity.LISTEN_ONLY, false, it, letter.id) }
+                        Stage.FIND -> FindStage(model, letter, done, sp.wide, foot) { helped, token -> finish(Activity.RECOGNIZE, helped, token, letter.id) }
                         Stage.DOTS -> {
-                            DotsStage(model, target, done) { helped, token -> finish(Activity.DOTS, helped, token, target.id) }
+                            DotsStage(model, target, done, foot) { helped, token -> finish(Activity.DOTS, helped, token, target.id) }
                         }
                     }
                 }
@@ -149,12 +154,18 @@ fun LessonScreen(model: AppModel, letter: Letter) {
                     Modifier.width(if (sp.tablet) 300.dp else 236.dp).fillMaxHeight().verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    IconPaper(Icons.back, "رجوع", { model.back() })
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        IconPaper(Icons.back, "رجوع", { model.back() })
+                        if (done) {
+                            IconPaper(Icons.again, "مرة أخرى", { proceed { go(stage) } })
+                            IconPaper(Icons.home, "إلى البيت", { model.open(Screen.Home) })
+                        }
+                    }
                     header(Modifier.fillMaxWidth())
                     actions(Modifier.fillMaxWidth())
                 }
                 body(Modifier.weight(1f).fillMaxHeight())
-                StageBar(letter, stage, true, Modifier.fillMaxHeight()) { go(it) }
+                StageBar(letter, stage, if (sp.height < 440.dp) 2 else 1, Modifier.fillMaxHeight()) { go(it) }
             }
         } else {
             Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -162,9 +173,11 @@ fun LessonScreen(model: AppModel, letter: Letter) {
                     IconPaper(Icons.back, "رجوع", { model.back() })
                     header(Modifier.weight(1f))
                 }
-                body(Modifier.weight(1f).fillMaxWidth())
-                Box(Modifier.fillMaxWidth().height(72.dp), contentAlignment = Alignment.Center) { actions(Modifier.fillMaxWidth()) }
-                StageBar(letter, stage, false, Modifier.fillMaxWidth()) { go(it) }
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    body(Modifier.fillMaxSize())
+                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(72.dp), contentAlignment = Alignment.Center) { actions(Modifier.fillMaxWidth()) }
+                }
+                StageBar(letter, stage, 0, Modifier.fillMaxWidth()) { go(it) }
             }
         }
         if (rest) RestCard(
@@ -210,7 +223,7 @@ private fun LessonCard(model: AppModel, letter: Letter, stage: Stage, done: Bool
 }
 
 @Composable
-private fun StageBar(letter: Letter, now: Stage, vertical: Boolean, modifier: Modifier, onPick: (Stage) -> Unit) {
+private fun StageBar(letter: Letter, now: Stage, columns: Int, modifier: Modifier, onPick: (Stage) -> Unit) {
     val chip: @Composable (Stage, Modifier) -> Unit = { s, m ->
         val on = s == now
         Box(
@@ -225,9 +238,13 @@ private fun StageBar(letter: Letter, now: Stage, vertical: Boolean, modifier: Mo
             contentAlignment = Alignment.Center,
         ) { Icon(s.icon, null, Modifier.size(32.dp), tint = if (on) Ink.sea else Ink.navy) }
     }
-    if (vertical) {
-        Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
-            letter.stages().forEach { chip(it, Modifier.size(64.dp)) }
+    if (columns > 0) {
+        val stages = letter.stages()
+        val rows = (stages.size + columns - 1) / columns
+        Row(modifier.verticalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            stages.chunked(rows).forEach { part ->
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { part.forEach { chip(it, Modifier.size(64.dp)) } }
+            }
         }
     } else {
         Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -253,7 +270,7 @@ private fun rememberBoard(letter: Letter, guide: Guide, start: SessionSnapshot? 
 ) { BoardState(letter, guide).apply { start?.let(session::restore); touched() } }
 
 @Composable
-private fun TraceStage(model: AppModel, letter: Letter, stage: Stage, round: Int, done: Boolean, onDone: (Boolean, Long) -> Unit) {
+private fun TraceStage(model: AppModel, letter: Letter, stage: Stage, round: Int, done: Boolean, foot: Dp, onDone: (Boolean, Long) -> Unit) {
     val board = rememberBoard(letter, if (stage == Stage.TRACE) Guide.FULL else Guide.LIGHT)
     val token = rememberToken(model)
     val scope = rememberCoroutineScope()
@@ -323,16 +340,19 @@ private fun TraceStage(model: AppModel, letter: Letter, stage: Stage, round: Int
         }
     }
 
-    Box(Modifier.fillMaxSize().card()) {
-        LetterBoard(
-            board, picture = picturePainter(letter.id), interactive = !done,
-            onTouch = {
-                show?.cancel()
-                show = null
-            },
-            onEvent = handle,
-        )
+    Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().padding(bottom = foot).card()) {
+            LetterBoard(
+                board, picture = picturePainter(letter.id), interactive = !done,
+                onTouch = {
+                    show?.cancel()
+                    show = null
+                },
+                onEvent = handle,
+            )
+        }
         if (!done) Helpers(
+            foot,
             onWatch = {
                 board.session.markAssisted()
                 model.say("watch")
@@ -344,22 +364,38 @@ private fun TraceStage(model: AppModel, letter: Letter, stage: Stage, round: Int
                 board.touched()
                 handle(e)
             },
-            Modifier.align(Alignment.BottomStart).padding(10.dp),
         )
     }
 }
 
 /** تلميح وإكمال بمساعدة، متاحان دائمًا ويُسجَّلان كمساعدة. */
 @Composable
-fun Helpers(onWatch: (() -> Unit)?, onHelp: () -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+fun BoxScope.Helpers(foot: Dp, onWatch: (() -> Unit)?, onHelp: () -> Unit) {
+    Tools(foot) {
         if (onWatch != null) IconPaper(Icons.brush, "شاهد القلم ببطء", onWatch, tint = Ink.sea)
         IconPaper(Icons.hand, "ساعدني في هذه الخطوة", onHelp, tint = Ink.coralDeep)
     }
 }
 
+/** أدوات النشاط: صف أسفل اللوحة ومعه فارس في الوضع الرأسي، وعمود داخل اللوحة في الوضع العريض. */
 @Composable
-private fun DotsStage(model: AppModel, target: Letter, done: Boolean, onDone: (Boolean, Long) -> Unit) {
+fun BoxScope.Tools(foot: Dp, content: @Composable () -> Unit) {
+    if (foot > 0.dp) {
+        Row(
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(72.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            content()
+            Spacer(Modifier.weight(1f))
+            Foal(Modifier.size(72.dp))
+        }
+    } else {
+        Column(Modifier.align(Alignment.BottomStart).padding(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { content() }
+    }
+}
+
+@Composable
+private fun DotsStage(model: AppModel, target: Letter, done: Boolean, foot: Dp, onDone: (Boolean, Long) -> Unit) {
     val board = rememberBoard(target, Guide.BODY_ONLY, SessionSnapshot(target.tracks.strokes.size, -1, 0, false, 0))
     val token = rememberToken(model)
     val ask = { model.say("put_dots", "name_${target.id}") }
@@ -387,10 +423,13 @@ private fun DotsStage(model: AppModel, target: Letter, done: Boolean, onDone: (B
         }
     }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        AskButton("ضع نقاط ${plain(target.name)}", ask)
-        Box(Modifier.weight(1f).fillMaxWidth().card()) {
-            LetterBoard(board, picture = picturePainter(target.id), interactive = !done, onEvent = handle)
+        AskButton("ضع نقاط ${target.theName()}", ask)
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            Box(Modifier.fillMaxSize().padding(bottom = foot).card()) {
+                LetterBoard(board, picture = picturePainter(target.id), interactive = !done, onEvent = handle)
+            }
             if (!done) Helpers(
+                foot,
                 onWatch = null,
                 onHelp = {
                     if (!board.dotHint) {
@@ -403,7 +442,6 @@ private fun DotsStage(model: AppModel, target: Letter, done: Boolean, onDone: (B
                         handle(e)
                     }
                 },
-                Modifier.align(Alignment.BottomStart).padding(10.dp),
             )
         }
     }

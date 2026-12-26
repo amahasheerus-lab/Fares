@@ -76,7 +76,7 @@ class ScreensTest(private val device: String, qualifiers: String) {
         shot("06-ba-done")
         stage("أين الحرف؟")
         shot("07-find")
-        rule.onNodeWithContentDescription("حرف باء").performClick()
+        rule.onNodeWithContentDescription("حرف الباء").performClick()
         shot("08-found")
         stage("نضع النقاط")
         shot("09-dots")

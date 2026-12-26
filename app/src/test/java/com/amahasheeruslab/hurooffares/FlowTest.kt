@@ -62,7 +62,7 @@ class FlowTest {
         rule.waitForIdle()
     }
 
-    private fun openBa() = tap("ابدأ بحرف باء")
+    private fun openBa() = tap("ابدأ بحرف الباء")
     private fun saved() = ProgressStore(rule.activity.noBackupFilesDir).load()
 
     @Test
@@ -79,8 +79,8 @@ class FlowTest {
         rule.onAllNodesWithContentDescription("أين الحرف؟")[0].performClick()
         rule.waitForIdle()
         assertEquals(listOf("find_ba"), speaker.said.last())
-        rule.onNodeWithContentDescription("حرف سين").assertIsDisplayed()
-        tap("حرف باء")
+        rule.onNodeWithContentDescription("حرف السين").assertIsDisplayed()
+        tap("حرف الباء")
         assertEquals(Tally(1, 0), saved()["ba"][Activity.RECOGNIZE])
         assertEquals("ba", saved().lastLetter)
     }
@@ -92,15 +92,15 @@ class FlowTest {
             rule.onAllNodesWithContentDescription("أين الحرف؟")[0].performClick()
             rule.waitForIdle()
         }
-        fun x(d: String) = rule.onNodeWithContentDescription(d).fetchSemanticsNode().positionInRoot.x
+        fun at(d: String) = rule.onNodeWithContentDescription(d).fetchSemanticsNode().positionInRoot.let { it.x + it.y }
         ask()
-        val firstOnRight = x("حرف باء") > x("حرف سين")
-        tap("حرف باء")
+        val firstOrder = at("حرف الباء") > at("حرف السين")
+        tap("حرف الباء")
         tap("مرة أخرى")
-        val secondOnRight = x("حرف باء") > x("حرف تاء")
-        assertTrue(firstOnRight != secondOnRight)
-        tap("حرف تاء")
-        tap("حرف باء")
+        val secondOrder = at("حرف الباء") > at("حرف التاء")
+        assertTrue(firstOrder != secondOrder)
+        tap("حرف التاء")
+        tap("حرف الباء")
         assertEquals(Tally(1, 1), saved()["ba"][Activity.RECOGNIZE])
     }
 
@@ -218,14 +218,14 @@ class FlowTest {
         assertTrue(speaker.hushed > before)
         rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
         tap("رجوع")
-        rule.onNodeWithContentDescription("ابدأ بحرف باء").assertIsDisplayed()
+        rule.onNodeWithContentDescription("ابدأ بحرف الباء").assertIsDisplayed()
     }
 
     @Test
     fun `الرسم الحر لا يكتب في ملف ويبقى بعد الدوران`() {
         openBa()
         tap("مساحة حرة")
-        rule.onNodeWithContentDescription("مساحة رسم حرة لحرف باء").performTouchInput {
+        rule.onNodeWithContentDescription("مساحة رسم حرة لحرف الباء").performTouchInput {
             down(center)
             moveBy(androidx.compose.ui.geometry.Offset(120f, 60f))
             moveBy(androidx.compose.ui.geometry.Offset(60f, 90f))
@@ -247,6 +247,7 @@ class FlowTest {
         rule.waitForIdle()
         rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasContentDescription("مسح التقدّم"))
         tap("مسح التقدّم")
+        rule.waitForIdle()
     }
 
     @Test
@@ -306,12 +307,12 @@ class FlowTest {
     fun `أهداف اللمس الأساسية 64dp والوصول للحرف بنقرتين`() {
         fun check(label: String) = rule.onAllNodes(hasContentDescription(label) and hasClickAction())[0]
             .assertHeightIsAtLeast(63.5.dp).assertWidthIsAtLeast(56.dp)
-        check("ابدأ بحرف باء")
+        check("ابدأ بحرف الباء")
         check("كل الحروف")
         check("اسم فارس")
         tap("كل الحروف")
-        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasContentDescription("حرف ياء. جديد"))
-        tap("حرف ياء. جديد")
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasContentDescription("حرف الياء. جديد"))
+        tap("حرف الياء. جديد")
         rule.board(Catalog["ya"]).assertIsDisplayed()
         for (s in listOf("رجوع", "نكتب مع الدليل", "دليل أخف", "مساحة حرة", "نسمع", "أين الحرف؟", "شاهد القلم ببطء", "ساعدني في هذه الخطوة")) check(s)
     }

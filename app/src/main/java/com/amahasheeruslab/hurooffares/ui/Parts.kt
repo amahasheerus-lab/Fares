@@ -72,6 +72,7 @@ fun Paper(
             }
             .clip(RoundedCornerShape(corner))
             .background(color)
+            .border(1.5.dp, edge, RoundedCornerShape(corner))
             .clickable(source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = label },
         contentAlignment = Alignment.Center,
@@ -145,6 +146,9 @@ fun WordText(letter: Letter, size: TextUnit, modifier: Modifier = Modifier, high
 private val MARKS = '\u064B'..'\u0652'
 
 fun plain(text: String) = text.filter { it !in MARKS }
+
+/** «الباء» بدل «باء» في الجمل. */
+fun Letter.theName() = "ال${plain(name)}"
 
 @Composable
 fun Glyph(text: String, size: TextUnit, modifier: Modifier = Modifier, color: Color = Ink.navy) = Text(

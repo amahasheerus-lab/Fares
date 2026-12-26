@@ -3,6 +3,8 @@ package com.amahasheeruslab.hurooffares.ui
 import android.app.KeyguardManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,9 +17,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
@@ -75,9 +79,11 @@ fun AdultsScreen(model: AppModel) {
     val touched = Catalog.letters.filter { model.book[it.id].touched }
     val section = Modifier.fillMaxWidth().widthIn(max = 720.dp)
 
-    Box(Modifier.fillMaxSize().safe(), contentAlignment = Alignment.TopCenter) {
+    val list = rememberLazyListState()
+    val locked = LocalContext.current.getSystemService(KeyguardManager::class.java).isDeviceSecure
+    if (!confirm && (!gate || locked)) Box(Modifier.fillMaxSize().safe(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
-            Modifier.widthIn(max = 760.dp),
+            Modifier.widthIn(max = 760.dp), list,
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
@@ -175,6 +181,31 @@ private fun Volume(label: String, value: Float, onChange: (Float) -> Unit, onTry
     Slider(value, onChange, Modifier.fillMaxWidth().semantics { contentDescription = label }, onValueChangeFinished = onTry, steps = 9)
 }
 
+/** سؤال للكبار يملأ الشاشة بدل نافذة منبثقة: لا يبقى شيء خلفه لقارئ الشاشة، ويتسع مع لوحة المفاتيح والخط الكبير. */
+@Composable
+private fun Question(
+    onCancel: () -> Unit,
+    title: String,
+    text: @Composable () -> Unit,
+    confirmButton: @Composable () -> Unit,
+    dismissButton: @Composable () -> Unit,
+) {
+    BackHandler(onBack = onCancel)
+    Box(Modifier.fillMaxSize().background(Ink.sand).safe(), contentAlignment = Alignment.Center) {
+        Column(
+            Modifier.padding(16.dp).widthIn(max = 520.dp).card().verticalScroll(rememberScrollState()).padding(22.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Heading(title)
+            text()
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+                dismissButton()
+                confirmButton()
+            }
+        }
+    }
+}
+
 /** قفل الجهاز عبر النظام إن وُجد، وإلا رمز محلي يضبطه البالغ. */
 @Composable
 private fun AdultGate(model: AppModel, onPass: () -> Unit, onCancel: () -> Unit) {
@@ -195,20 +226,17 @@ private fun AdultGate(model: AppModel, onPass: () -> Unit, onCancel: () -> Unit)
     var again by remember { mutableStateOf("") }
     var note by remember { mutableStateOf<String?>(null) }
     val creating = !model.hasPin
-    AlertDialog(
-        onDismissRequest = onCancel,
-        title = { Text(if (creating) "إعداد رمز للكبار" else "رمز الكبار", style = MaterialTheme.typography.titleLarge) },
+    Question(
+        onCancel, if (creating) "إعداد رمز للكبار" else "رمز الكبار",
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    if (creating) "لا يوجد قفل على هذا الجهاز. اختر رمزًا من 4 إلى 8 أرقام لا يعرفه الطفل. لا يمكن استرجاعه من التطبيق."
-                    else "أدخل الرمز لمتابعة مسح التقدّم.",
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                PinField("الرمز", entry) { entry = it }
-                if (creating) PinField("الرمز مرة أخرى", again) { again = it }
-                note?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = Ink.coralDeep) }
-            }
+            Text(
+                if (creating) "لا يوجد قفل على هذا الجهاز. اختر رمزًا من 4 إلى 8 أرقام لا يعرفه الطفل. لا يمكن استرجاعه من التطبيق."
+                else "أدخل الرمز لمتابعة مسح التقدّم.",
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            PinField("الرمز", entry) { entry = it }
+            if (creating) PinField("الرمز مرة أخرى", again) { again = it }
+            note?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = Ink.coralDeep) }
         },
         confirmButton = {
             TextButton({
@@ -248,14 +276,11 @@ fun westernDigits(s: String) = s.mapNotNull { c -> Character.digit(c, 10).takeIf
 @Composable
 private fun ConfirmErase(onErase: () -> Unit, onCancel: () -> Unit) {
     var word by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onCancel,
-        title = { Text("مسح كل التقدّم؟", style = MaterialTheme.typography.titleLarge) },
+    Question(
+        onCancel, "مسح كل التقدّم؟",
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("لا يمكن التراجع. تبقى الإعدادات والرمز. اكتب كلمة «مسح» للتأكيد.", style = MaterialTheme.typography.bodyLarge)
-                OutlinedTextField(word, { word = it }, Modifier.fillMaxWidth(), label = { Text("كلمة التأكيد") }, singleLine = true)
-            }
+            Text("لا يمكن التراجع. تبقى الإعدادات والرمز. اكتب كلمة «مسح» للتأكيد.", style = MaterialTheme.typography.bodyLarge)
+            OutlinedTextField(word, { word = it }, Modifier.fillMaxWidth(), label = { Text("كلمة التأكيد") }, singleLine = true)
         },
         confirmButton = {
             TextButton(onErase, enabled = plain(word).trim() == "مسح") { Text("مسح نهائي", style = MaterialTheme.typography.labelLarge) }

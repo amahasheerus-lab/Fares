@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.amahasheeruslab.hurooffares.AppModel
@@ -59,7 +60,7 @@ import kotlinx.coroutines.launch
 
 /** رسم حر دون تقييم. المثال بجانبه للمقارنة، ولا يُحفظ الرسم في ملف. */
 @Composable
-fun FreeStage(model: AppModel, letter: Letter, onDone: (Long) -> Unit) {
+fun FreeStage(model: AppModel, letter: Letter, foot: Dp, onDone: (Long) -> Unit) {
     val token = rememberToken(model)
     var finished by rememberSaveable { mutableStateOf(false) }
     var example by rememberSaveable { mutableStateOf(false) }
@@ -73,10 +74,10 @@ fun FreeStage(model: AppModel, letter: Letter, onDone: (Long) -> Unit) {
             model.say("free", "name_${letter.id}")
         }
     }
-    Box(Modifier.fillMaxSize().card()) {
+    Box(Modifier.fillMaxSize()) {
         Canvas(
-            Modifier.fillMaxSize().systemGestureExclusion()
-                .semantics { contentDescription = "مساحة رسم حرة لحرف ${plain(letter.name)}" }
+            Modifier.fillMaxSize().padding(bottom = foot).card().systemGestureExclusion()
+                .semantics { contentDescription = "مساحة رسم حرة لحرف ${letter.theName()}" }
                 .pointerInput(letter) {
                     awaitEachGesture {
                         val t = BoardTransform(size.width.toFloat(), size.height.toFloat(), 0f, box)
@@ -119,8 +120,8 @@ fun FreeStage(model: AppModel, letter: Letter, onDone: (Long) -> Unit) {
                 MiniLetter(letter, Modifier.size(100.dp))
             }
         }
-        Column(Modifier.align(Alignment.BottomStart).padding(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (!finished) IconPaper(Icons.brush, if (example) "أخفِ المثال" else "أظهر المثال", { example = !example }, tint = Ink.sea)
+        if (!finished) Tools(foot) {
+            IconPaper(Icons.brush, if (example) "أخفِ المثال" else "أظهر المثال", { example = !example }, tint = Ink.sea)
             IconPaper(Icons.erase, "امسح الرسم", { lines.clear() })
         }
         if (!finished) IconPaper(
@@ -131,7 +132,7 @@ fun FreeStage(model: AppModel, letter: Letter, onDone: (Long) -> Unit) {
                 model.say("compare")
                 onDone(token())
             },
-            Modifier.align(Alignment.BottomEnd).padding(10.dp), size = 72.dp, color = Ink.sea, edge = Ink.seaDeep, tint = Ink.ivory,
+            Modifier.align(Alignment.BottomEnd).padding(end = 10.dp, bottom = foot + 10.dp), size = 72.dp, color = Ink.sea, edge = Ink.seaDeep, tint = Ink.ivory,
         )
     }
 }
@@ -154,7 +155,7 @@ fun MiniLetter(letter: Letter, modifier: Modifier = Modifier) {
 
 /** سماع الاسم والمقطع والحركات والمد والكلمة منفصلة. هذا هو المسار البديل لمن لا يرسم. */
 @Composable
-fun SoundsStage(model: AppModel, letter: Letter, space: Space, onDone: (Long) -> Unit) {
+fun SoundsStage(model: AppModel, letter: Letter, space: Space, foot: Dp, onDone: (Long) -> Unit) {
     val token = rememberToken(model)
     var heard by rememberSaveable { mutableStateOf("") }
     fun hear(key: String, vararg clips: String) {
@@ -168,7 +169,7 @@ fun SoundsStage(model: AppModel, letter: Letter, space: Space, onDone: (Long) ->
 
     val big = if (space.tablet) 54.sp else 38.sp
     Column(
-        Modifier.fillMaxSize().card().verticalScroll(rememberScrollState()).padding(14.dp),
+        Modifier.fillMaxSize().padding(bottom = foot).card().verticalScroll(rememberScrollState()).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         SoundRow("اسم الحرف") {
@@ -210,7 +211,7 @@ private fun SoundCard(label: String, onClick: () -> Unit, modifier: Modifier, co
 
 /** اختيار سمعي دون صورة مساعدة. */
 @Composable
-fun FindStage(model: AppModel, letter: Letter, done: Boolean, onDone: (Boolean, Long) -> Unit) {
+fun FindStage(model: AppModel, letter: Letter, done: Boolean, wide: Boolean, foot: Dp, onDone: (Boolean, Long) -> Unit) {
     val token = rememberToken(model)
     val level = rememberSaveable { ListenGame.level(model.book[letter.id][Activity.RECOGNIZE].alone) }
     val turn = rememberSaveable { model.book[letter.id][Activity.RECOGNIZE].total }
@@ -245,7 +246,7 @@ fun FindStage(model: AppModel, letter: Letter, done: Boolean, onDone: (Boolean, 
 
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            AskButton("أين ${plain(letter.name)}؟", ask, Modifier.weight(1f))
+            AskButton("أين حرف ${letter.theName()}؟", ask, Modifier.weight(1f))
             if (!done) IconPaper(Icons.hand, "تلميح", {
                 hinted = true
                 model.say("look", "find_${letter.id}")
@@ -256,25 +257,25 @@ fun FindStage(model: AppModel, letter: Letter, done: Boolean, onDone: (Boolean, 
             val right = id == letter.id
             val glow = right && (hinted || done)
             Paper(
-                { pick(id) }, "حرف ${plain(l.name)}",
+                { pick(id) }, "حرف ${l.theName()}",
                 m.graphicsLayer {
                     if (id == shaken) translationX = shake.value.dp.toPx()
-                    alpha = if (done && !right) 0.45f else 1f
+                    alpha = if (done && !right) 0.5f else 1f
                 },
-                if (glow) Ink.foam else Ink.ivory, if (glow) Ink.sea else Ink.sandDeep, 32.dp,
+                if (glow) Ink.foam else Ink.ivory, if (glow) Ink.sea else if (done) Color.Transparent else Ink.sandDeep, 32.dp,
             ) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    MiniLetter(l, Modifier.fillMaxSize(0.8f).sizeIn(maxWidth = 300.dp, maxHeight = 300.dp))
+                    MiniLetter(l, Modifier.fillMaxSize(0.86f).sizeIn(maxWidth = 320.dp, maxHeight = 320.dp))
                     if (glow) Icon(if (done) Icons.check else Icons.hand, null, Modifier.align(Alignment.TopStart).padding(12.dp).size(34.dp), tint = Ink.sea)
                 }
             }
         }
-        Row(
-            Modifier.weight(1f).fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            question.options.forEach { card(it, Modifier.weight(1f).aspectRatio(0.72f, matchHeightConstraintsFirst = false).fillMaxHeight()) }
+        // الهاتف الرأسي يكدّس البطاقات فتكبر الحروف، والوضع العريض يصفّها.
+        val area = Modifier.weight(1f).fillMaxWidth().padding(bottom = if (wide) 5.dp else foot)
+        if (wide) Row(area, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            question.options.forEach { card(it, Modifier.weight(1f).fillMaxHeight()) }
+        } else Column(area, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            question.options.forEach { card(it, Modifier.weight(1f).fillMaxWidth()) }
         }
     }
 }
