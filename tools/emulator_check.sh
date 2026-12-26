@@ -151,9 +151,13 @@ device_test device-out/instrumentation.txt 3 180 || suite=1
 # قبل الحكم وقبل pm clear الذي يمسح اللقطات.
 adb pull "/sdcard/Android/data/$pkg/files/shots" device-out/shots || true
 adb logcat -d -s AndroidRuntime:E Fares:W > device-out/errors.txt
-[ "$suite" -eq 0 ]
 
-plain_rotation
+# يُنفَّذ حتى لو فشلت المجموعة أو علقت، فالمقارنة تفرّق بين عيب التطبيق وعيب الأداة.
+plain=0
+adb shell am force-stop "$pkg"
+plain_rotation || plain=1
+echo "suite=$suite plain=$plain (0 يعني نجاح)"
+if [ $((suite + plain)) -ne 0 ]; then exit 1; fi
 
 # الدوران أهم حالة لحفظ عمل الطفل، وعيوبه تتوقف على التوقيت، فيُكرر بما يكفي ليظهر.
 for i in $(seq 1 16); do
