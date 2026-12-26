@@ -37,11 +37,16 @@ class DotPlacer(val dots: List<DotSpec>, private val radius: Float = 105f) {
     val count get() = filled.count { it }
     fun isFilled(i: Int) = filled[i]
     fun filledMask(): Int = filled.foldIndexed(0) { i, m, f -> if (f) m or (1 shl i) else m }
-    fun restore(mask: Int) = filled.indices.forEach { filled[it] = mask shr it and 1 == 1 }
+    fun restore(mask: Int, mistakes: Int) {
+        filled.indices.forEach { filled[it] = mask shr it and 1 == 1 }
+        this.mistakes = mistakes
+        misplaced = null
+    }
 
-    fun tap(down: Pt, up: Pt = down): DotResult {
+    /** [travel] أقصى ابتعاد للإصبع عن موضع نزوله قبل الرفع، فالذهاب والعودة سحبة لا نقطة. */
+    fun tap(down: Pt, travel: Float = 0f): DotResult {
         if (isComplete) return DotResult.EXTRA
-        if (down.dist(up) > MAX_TRAVEL) return DotResult.NOT_A_DOT
+        if (travel > MAX_TRAVEL) return DotResult.NOT_A_DOT
         val i = dots.indices.minByOrNull { dots[it].center.dist(down) } ?: return DotResult.EXTRA
         if (dots[i].center.dist(down) <= radius) {
             if (filled[i]) return DotResult.DUPLICATE

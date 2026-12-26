@@ -239,7 +239,12 @@ fun LetterBoard(
                                 c.changedToUpIgnoreConsumed() -> {
                                     state.point(null)
                                     // يصل إلغاء النظام كرفع مستهلَك.
-                                    if (c.isConsumed) s.cancel() else onEvent(s.up(c.id.value))
+                                    if (c.isConsumed) s.cancel() else {
+                                        // موضع الرفع جزء من الحركة، وقد لا يسبقه حدث تحريك.
+                                        val r = s.move(c.id.value, c.board())
+                                        if (r != SessionEvent.None) onEvent(r)
+                                        onEvent(s.up(c.id.value))
+                                    }
                                 }
                                 c.pressed -> {
                                     var e: SessionEvent = SessionEvent.None

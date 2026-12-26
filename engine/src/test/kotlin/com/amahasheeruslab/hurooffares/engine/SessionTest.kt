@@ -108,8 +108,8 @@ class SessionTest {
     fun `سحبة طويلة ليست نقطة`() {
         val d = DotPlacer(ba.dots)
         val c = ba.dots[0].center
-        assertEquals(DotResult.NOT_A_DOT, d.tap(c, c + Pt(220f, 0f)))
-        assertEquals(DotResult.COMPLETE, d.tap(c, c + Pt(20f, 12f)))
+        assertEquals(DotResult.NOT_A_DOT, d.tap(c, 220f))
+        assertEquals(DotResult.COMPLETE, d.tap(c, 24f))
     }
 
     @Test
@@ -132,7 +132,7 @@ class SessionTest {
     @Test
     fun `تقدم محفوظ عند النهاية لا يفتح الضربة التالية`() {
         val s = LetterSession(ba)
-        s.restore(SessionSnapshot(0, 9999, 0, false, 0))
+        s.restore(s.snapshot().let { it.copy(current = it.current!!.copy(progress = 9999)) })
         assertEquals(SessionPhase.STROKES, s.phase)
         assertTrue(s.current!!.progress < line.lastIndex)
     }

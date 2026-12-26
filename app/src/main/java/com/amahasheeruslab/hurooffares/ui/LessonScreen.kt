@@ -268,7 +268,7 @@ fun rememberToken(model: AppModel): () -> Long {
 private fun rememberBoard(letter: Letter, guide: Guide, start: SessionSnapshot? = null): BoardState = rememberSaveable(
     saver = Saver<BoardState, String>(
         save = { it.session.snapshot().encode() },
-        restore = { text -> BoardState(letter, guide).apply { SessionSnapshot.decode(text)?.let(session::restore); touched() } },
+        restore = { text -> BoardState(letter, guide).apply { SessionSnapshot.decode(text)?.let(session::restore); dotHint = session.dots.mistakes >= 2; touched() } },
     ),
 ) { BoardState(letter, guide).apply { start?.let(session::restore); touched() } }
 
@@ -299,7 +299,7 @@ private fun TraceStage(model: AppModel, letter: Letter, stage: Stage, round: Int
 
     LaunchedEffect(Unit) {
         board.celebrating = done
-        if (done || board.session.snapshot().let { it.stroke > 0 || it.progress >= 0 }) return@LaunchedEffect
+        if (done || board.session.let { it.strokeIndex > 0 || (it.current?.progress ?: -1) >= 0 }) return@LaunchedEffect
         if (stage == Stage.TRACE) {
             if (round == 0) model.say("name_${letter.id}", "syl_${letter.id}", "word_${letter.id}")
             demo(slow = false, all = true) { model.say("your_turn") }
@@ -399,7 +399,7 @@ fun BoxScope.Tools(foot: Dp, content: @Composable () -> Unit) {
 
 @Composable
 private fun DotsStage(model: AppModel, target: Letter, done: Boolean, foot: Dp, onDone: (Boolean, Long) -> Unit) {
-    val board = rememberBoard(target, Guide.BODY_ONLY, SessionSnapshot(target.tracks.strokes.size, -1, 0, false, 0))
+    val board = rememberBoard(target, Guide.BODY_ONLY, SessionSnapshot.bodyDone(target.tracks))
     val token = rememberToken(model)
     val ask = { model.say("put_dots", "name_${target.id}") }
     LaunchedEffect(Unit) { if (!done) ask() }

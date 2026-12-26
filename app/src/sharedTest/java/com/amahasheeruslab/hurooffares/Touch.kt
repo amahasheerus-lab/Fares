@@ -31,6 +31,12 @@ fun ComposeTestRule.trace(letter: Letter, stroke: Int = 0, from: Float = 0f, to:
     waitForIdle()
 }
 
+/** يمر الإصبع بالنقاط كلها بوحدات اللوحة ثم يُرفع. */
+fun ComposeTestRule.drag(letter: Letter, points: List<Pt>) {
+    board(letter).gesture(letter, points, true)
+    waitForIdle()
+}
+
 fun ComposeTestRule.dot(letter: Letter, p: Pt) {
     board(letter).performTouchInput {
         val t = BoardTransform(width.toFloat(), height.toFloat(), 0f, boardBox(letter))

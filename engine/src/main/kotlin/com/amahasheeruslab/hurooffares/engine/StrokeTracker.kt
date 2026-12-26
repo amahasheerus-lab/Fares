@@ -28,12 +28,40 @@ data class TraceConfig(
     fun widened() = copy(corridor = corridor * 1.3f, resumeRadius = resumeRadius * 1.35f)
 }
 
+/**
+ * مقاييس الضربة الجارية كما هي، ليبقى الحكم عليها واحدًا بعد الدوران.
+ * [covered] يقول أي أجزاء الحرف كُتبت، ولا يحمل مواضع الإصبع.
+ */
+data class StrokeSnapshot(
+    val progress: Int,
+    val covered: String,
+    val drawn: Float,
+    val off: Float,
+    val offSinceProgress: Float,
+    val strayTouches: Int,
+    val widened: Boolean,
+) {
+    fun encode() = listOf(progress, covered, drawn, off, offSinceProgress, strayTouches, if (widened) 1 else 0).joinToString(":")
+
+    companion object {
+        fun decode(s: String): StrokeSnapshot? {
+            val v = s.split(':')
+            if (v.size != 7 || v[1].any { it != '0' && it != '1' } || v[6] !in listOf("0", "1")) return null
+            val (drawn, off, since) = v.subList(2, 5).map { t -> t.toFloatOrNull()?.takeIf { it.isFinite() && it >= 0f } ?: return null }
+            return StrokeSnapshot(v[0].toIntOrNull() ?: return null, v[1], drawn, off, since, v[5].toIntOrNull() ?: return null, v[6] == "1")
+        }
+    }
+}
+
 enum class TraceState { WAITING, TRACING, PAUSED, DONE, UNTIDY }
 
 /** يتابع ضربة واحدة. لا يحفظ حركات الإصبع، بل التقدّم والمقاييس فقط. */
-class StrokeTracker(val path: StrokePath, config: TraceConfig = TraceConfig()) {
-    var config: TraceConfig = config
+class StrokeTracker(val path: StrokePath, private val base: TraceConfig = TraceConfig()) {
+    /** توسعة واحدة فقط مهما تكررت المحاولات، فيبقى للحرف شكله. */
+    var widened = false
         private set
+    val config: TraceConfig get() = if (widened) wide else base
+    private val wide = base.widened()
 
     /** فهرس آخر عينة مقبولة بالترتيب، أو ‎-1 قبل البداية. */
     var progress = -1
@@ -96,7 +124,7 @@ class StrokeTracker(val path: StrokePath, config: TraceConfig = TraceConfig()) {
     }
 
     fun widen() {
-        config = config.widened()
+        widened = true
         clearStumble()
     }
 
@@ -119,13 +147,23 @@ class StrokeTracker(val path: StrokePath, config: TraceConfig = TraceConfig()) {
     }
 
     /** استعادة بعد دوران أو إعادة إنشاء. لا تمنح إكمالًا لضربة لم تكتمل. */
-    fun restore(savedProgress: Int) {
+    fun restore(s: StrokeSnapshot) {
         restart()
-        val end = path.lastIndex - idx(config.endTolerance) - 1
-        progress = min(savedProgress, end)
-        for (i in 0..progress) covered[i] = true
+        // لقطة لا تطابق هذا المسار تبدأ الضربة من أولها.
+        if (s.covered.length != covered.size) return
+        widened = s.widened
+        progress = s.progress.coerceIn(-1, path.lastIndex - idx(config.endTolerance) - 1)
+        for (i in covered.indices) covered[i] = s.covered[i] == '1'
+        drawn = s.drawn
+        off = s.off
+        offSinceProgress = s.offSinceProgress
+        strayTouches = s.strayTouches
         if (progress >= 0) state = TraceState.PAUSED
     }
+
+    fun snapshot() = StrokeSnapshot(
+        progress, covered.joinToString("") { if (it) "1" else "0" }, drawn, off, offSinceProgress, strayTouches, widened,
+    )
 
     private fun canEngage(p: Pt): Boolean {
         val at = max(progress, 0)

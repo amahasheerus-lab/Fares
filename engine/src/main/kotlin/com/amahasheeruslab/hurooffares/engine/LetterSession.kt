@@ -1,13 +1,28 @@
 package com.amahasheeruslab.hurooffares.engine
 
+import kotlin.math.max
+
 /** حالة مجمّعة قابلة للحفظ عبر الدوران، دون أي حركة إصبع. */
-data class SessionSnapshot(val stroke: Int, val progress: Int, val dotMask: Int, val assisted: Boolean, val retries: Int) {
-    fun encode() = listOf(stroke, progress, dotMask, if (assisted) 1 else 0, retries).joinToString(",")
+data class SessionSnapshot(
+    val stroke: Int,
+    val current: StrokeSnapshot?,
+    val dotMask: Int,
+    val dotMistakes: Int,
+    val assisted: Boolean,
+    val retries: Int,
+) {
+    fun encode() = listOf(stroke, dotMask, dotMistakes, if (assisted) 1 else 0, retries, current?.encode() ?: "-").joinToString(",")
 
     companion object {
+        /** جسم مكتوب مسبقًا وبقيت نقاطه. */
+        fun bodyDone(tracks: LetterTracks) = SessionSnapshot(tracks.strokes.size, null, 0, 0, false, 0)
+
         fun decode(s: String?): SessionSnapshot? {
-            val v = s?.split(',')?.map { it.toIntOrNull() ?: return null } ?: return null
-            return if (v.size == 5) SessionSnapshot(v[0], v[1], v[2], v[3] == 1, v[4]) else null
+            val v = s?.split(',') ?: return null
+            if (v.size != 6) return null
+            val n = v.take(5).map { it.toIntOrNull() ?: return null }
+            val stroke = if (v[5] == "-") null else StrokeSnapshot.decode(v[5]) ?: return null
+            return SessionSnapshot(n[0], stroke, n[1], n[2], n[3] == 1, n[4])
         }
     }
 }
@@ -42,7 +57,7 @@ class LetterSession(val tracks: LetterTracks, config: TraceConfig = TraceConfig(
     /** إصبع أنهى ضربة وما زال على الشاشة. */
     private var spent: Long? = null
     private var dotDown: Pt? = null
-    private var dotLast: Pt? = null
+    private var dotTravel = 0f
 
     val phase: SessionPhase
         get() = when {
@@ -66,7 +81,7 @@ class LetterSession(val tracks: LetterTracks, config: TraceConfig = TraceConfig(
             }
             SessionPhase.DOTS -> {
                 dotDown = p
-                dotLast = p
+                dotTravel = 0f
             }
             SessionPhase.DONE -> Unit
         }
@@ -75,8 +90,8 @@ class LetterSession(val tracks: LetterTracks, config: TraceConfig = TraceConfig(
 
     fun move(id: Long, p: Pt): SessionEvent {
         if (id != pointer || id == spent) return SessionEvent.None
-        if (dotDown != null) {
-            dotLast = p
+        dotDown?.let {
+            dotTravel = max(dotTravel, it.dist(p))
             return SessionEvent.None
         }
         if (phase != SessionPhase.STROKES) return SessionEvent.None
@@ -116,9 +131,8 @@ class LetterSession(val tracks: LetterTracks, config: TraceConfig = TraceConfig(
         }
         val d = dotDown
         if (d != null) {
-            val r = dots.tap(d, dotLast ?: d)
+            val r = dots.tap(d, dotTravel)
             dotDown = null
-            dotLast = null
             if (dots.mistakes >= 2) assisted = true
             return if (r == DotResult.COMPLETE) SessionEvent.LetterDone else SessionEvent.Dot(r)
         }
@@ -131,7 +145,6 @@ class LetterSession(val tracks: LetterTracks, config: TraceConfig = TraceConfig(
         pointer = null
         spent = null
         dotDown = null
-        dotLast = null
         current?.up()
     }
 
@@ -156,13 +169,13 @@ class LetterSession(val tracks: LetterTracks, config: TraceConfig = TraceConfig(
         }
     }
 
-    fun snapshot() = SessionSnapshot(strokeIndex, current?.progress ?: -1, dots.filledMask(), assisted, retries)
+    fun snapshot() = SessionSnapshot(strokeIndex, current?.snapshot(), dots.filledMask(), dots.mistakes, assisted, retries)
 
     fun restore(s: SessionSnapshot) {
         cancel()
         strokeIndex = s.stroke.coerceIn(0, trackers.size)
-        current?.restore(s.progress)
-        dots.restore(s.dotMask)
+        s.current?.let { current?.restore(it) }
+        dots.restore(s.dotMask, s.dotMistakes)
         assisted = s.assisted
         retries = s.retries
     }
@@ -170,9 +183,8 @@ class LetterSession(val tracks: LetterTracks, config: TraceConfig = TraceConfig(
     private fun helpIfNeeded(): SessionEvent {
         val t = current ?: return SessionEvent.None
         if (!t.needsHelp) return SessionEvent.None
-        val first = !assisted
         assisted = true
-        if (first) t.widen() else t.clearStumble()
+        t.widen()
         return SessionEvent.Helped
     }
 }

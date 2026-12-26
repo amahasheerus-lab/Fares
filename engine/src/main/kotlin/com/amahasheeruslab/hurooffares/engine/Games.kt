@@ -13,14 +13,17 @@ object ListenGame {
         else -> 2
     }
 
-    /** يبدّل موضع الإجابة عن المرة السابقة بحيث لا يحفظ الطفل المكان. */
+    /**
+     * يبدّل موضع الإجابة عن المرة السابقة، ويختلف موضع البداية بين الحروف بتوزيع متوازن
+     * غير متناوب، فلا تنجح «البطاقة الأولى دائمًا». النتيجة ثابتة للحرف والجولة نفسيهما.
+     */
     fun question(letter: Letter, level: Int, round: Int): ListenQuestion {
         val others = when (level) {
             0 -> listOf(letter.far)
             1 -> listOf(letter.near)
             else -> if (round % 2 == 0) letter.trio else letter.trio.reversed()
         }
-        val at = Math.floorMod(round, others.size + 1)
+        val at = Math.floorMod(round + Integer.bitCount(Catalog.letters.indexOf(letter)), others.size + 1)
         return ListenQuestion(letter.id, others.toMutableList().apply { add(at, letter.id) })
     }
 }

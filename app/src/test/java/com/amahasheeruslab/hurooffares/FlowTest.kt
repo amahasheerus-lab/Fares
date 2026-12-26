@@ -153,6 +153,34 @@ class FlowTest {
     }
 
     @Test
+    fun `الدوران لا يغسل ضربة خرجت بعيدا عن الحرف`() {
+        val line = ba.tracks.strokes[0].samples
+        val out = (0..60).map { line[29] + Pt(0f, -it * 7f) }
+        openBa()
+        rule.drag(ba, line.take(30) + out + out.reversed())
+        rule.activityRule.scenario.recreate()
+        rule.waitForIdle()
+        rule.drag(ba, line.drop(27))
+        assertFalse("لم يكتمل الجسم", speaker.said.last() == listOf("dots_1_below"))
+        rule.trace(ba)
+        assertEquals(listOf("dots_1_below"), speaker.said.last())
+        rule.dot(ba, ba.tracks.dots[0].center)
+        assertEquals("سُجّلت المساعدة", Tally(0, 1), saved()["ba"][Activity.TRACE])
+    }
+
+    @Test
+    fun `سحبة تذهب وتعود إلى النقطة لا تكملها`() {
+        openBa()
+        rule.trace(ba)
+        val c = ba.tracks.dots[0].center
+        val out = (0..12).map { c + Pt(-it * 20f, 0f) }
+        rule.drag(ba, out + out.reversed())
+        assertEquals(Tally(), saved()["ba"][Activity.TRACE])
+        rule.dot(ba, c)
+        assertEquals(Tally(1, 0), saved()["ba"][Activity.TRACE])
+    }
+
+    @Test
     fun `إلغاء النظام للمس يحفظ الجزء ولا يضع نقطة`() {
         openBa()
         rule.trace(ba, to = 0.5f, cancel = true)
