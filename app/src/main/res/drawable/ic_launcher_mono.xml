@@ -1,0 +1,11 @@
+<!-- مولّد من art/ بواسطة tools/svg2vd.py. عدّل ملف SVG لا هذا الملف. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="432" android:viewportHeight="432">
+  <group android:translateX="43" android:translateY="30">
+    <group android:scaleX="0.8" android:scaleY="0.8">
+      <path android:pathData="M306 150 C326 196 304 248 246 264 C190 276 142 262 122 226 C106 196 110 168 124 142" android:strokeColor="#000000" android:strokeWidth="40" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+      <path android:pathData="M192,326a24,24 0 1,0 48,0a24,24 0 1,0 -48,0z" android:fillColor="#000000"/>
+    </group>
+  </group>
+</vector>

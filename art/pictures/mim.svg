@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <path d="M284 92 C300 190 280 268 204 326 C192 336 190 352 206 360 C306 346 366 226 318 90 Z" fill="#D98E2B"/>
+  <path d="M300 92 C318 190 296 276 226 332 C262 306 318 226 312 92 Z" fill="#F4B942" opacity="0.9"/>
+  <path d="M204 326 C192 336 190 352 206 360 C214 359 221 357 228 354 C220 346 214 334 214 318 Z" fill="#5F3F2A"/>
+  <path d="M270 88 C272 178 220 246 120 262 C104 266 98 282 110 292 C214 314 312 226 308 90 Z" fill="#EDAA38"/>
+  <path d="M286 92 C290 190 224 268 122 278 C226 280 302 200 298 92 Z" fill="#F7CB6B" opacity="0.95"/>
+  <path d="M120 262 C104 266 98 282 110 292 C117 293 125 294 133 294 C128 284 128 272 134 259 Z" fill="#5F3F2A"/>
+  <path d="M256 84 C244 142 180 184 84 180 C66 180 56 196 66 208 C170 244 282 206 298 88 Z" fill="#F4B942"/>
+  <path d="M66 208 C170 244 282 206 298 88 L286 88 C266 178 170 220 66 200 C64 203 64 206 66 208 Z" fill="#D98E2B" opacity="0.55"/>
+  <path d="M84 180 C66 180 56 196 66 208 C73 210 81 212 89 214 C84 204 86 190 94 181 Z" fill="#5F3F2A"/>
+  <path d="M262 110 C248 152 200 188 128 194" fill="none" stroke="#FBE3A0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+  <path d="M292 220 C286 238 274 256 262 268" fill="none" stroke="#FFFAF0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+  <path d="M252 92 C254 70 262 50 270 32 C282 24 300 28 306 38 C306 58 312 76 322 94 C300 112 272 110 252 92 Z" fill="#8B5E3C"/>
+  <path d="M290 28 C298 29 304 33 306 38 C306 58 312 76 322 94 C314 101 304 105 294 106 C296 78 294 50 290 28 Z" fill="#5F3F2A" opacity="0.6"/>
+  <ellipse cx="288" cy="34" rx="17" ry="8" fill="#C98455"/>
+  <path d="M272 56 C268 68 266 78 266 88" fill="none" stroke="#FFFAF0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+  <path d="M150 204 L168 202 M214 236 L226 226" fill="none" stroke="#8B5E3C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+</svg>

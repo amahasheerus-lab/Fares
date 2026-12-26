@@ -1,0 +1,20 @@
+<!-- مولّد من art/ بواسطة tools/svg2vd.py. عدّل ملف SVG لا هذا الملف. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp" android:height="200dp"
+    android:viewportWidth="400" android:viewportHeight="400">
+  <path android:pathData="M270 268 L304 262 C306 300 306 330 304 352 L276 352 C278 326 274 298 270 268 Z" android:fillColor="#B97B4B"/>
+  <path android:pathData="M184 276 L214 276 C214 306 212 332 212 352 L186 352 C188 326 186 302 184 276 Z" android:fillColor="#B97B4B"/>
+  <path android:pathData="M275 336 L305 336 L306 360 C306 366 274 366 274 360 Z" android:fillColor="#5F3F2A"/>
+  <path android:pathData="M185 336 L213 336 L214 360 C214 366 184 366 184 360 Z" android:fillColor="#5F3F2A"/>
+  <path android:pathData="M146 220 C156 186 206 190 246 192 C292 194 324 214 324 252 C324 288 292 302 238 302 C182 302 138 292 146 220 Z" android:fillColor="#D39A63"/>
+  <path android:pathData="M150 256 C180 286 270 290 322 262 C318 292 288 303 238 303 C190 303 152 296 150 256 Z" android:fillColor="#B97B4B" android:fillAlpha="0.6"/>
+  <path android:pathData="M238 276 L272 272 C272 306 272 334 272 352 L244 352 C246 326 242 300 238 276 Z" android:fillColor="#D39A63"/>
+  <path android:pathData="M148 262 L184 274 C182 304 182 332 182 352 L154 352 C156 324 152 292 148 262 Z" android:fillColor="#D39A63"/>
+  <path android:pathData="M243 336 L273 336 L274 360 C274 366 242 366 242 360 Z" android:fillColor="#8B5E3C"/>
+  <path android:pathData="M153 336 L183 336 L184 360 C184 366 152 366 152 360 Z" android:fillColor="#8B5E3C"/>
+  <path android:pathData="M154 318 L183 318 L183 338 L153 338 Z" android:fillColor="#FFFAF0" android:fillAlpha="0.85"/>
+  <path android:pathData="M243 318 L272 318 L273 338 L243 338 Z" android:fillColor="#FFFAF0" android:fillAlpha="0.85"/>
+  <path android:pathData="M140 238 C132 206 138 176 150 150 L218 138 C226 172 226 206 238 226 C220 258 164 270 140 238 Z" android:fillColor="#D39A63"/>
+  <path android:pathData="M252 204 C280 206 302 220 310 236" android:strokeColor="#FFFAF0" android:strokeWidth="9" android:strokeAlpha="0.28" android:strokeLineCap="round"/>
+  <path android:pathData="M250 222 C262 222 274 226 282 232" android:strokeColor="#FFFAF0" android:strokeWidth="6" android:strokeAlpha="0.2" android:strokeLineCap="round"/>
+</vector>

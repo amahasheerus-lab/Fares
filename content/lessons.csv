@@ -1,0 +1,29 @@
+id,word_syllable,syllables,long_word,long_syllable,far,near,trio,dot_family,motion
+alif,بَا,,,,haa,lam,lam kaf,,open
+ba,بَ,بَ بِ بُ,,,sin,ta,ta nun,ba ta tha nun,swim
+ta,تُ,تَ تِ تُ,,,ayn,ba,ba tha,ba ta tha nun,roll
+tha,ثَ,ثَ ثِ ثُ,,,mim,ta,ta ba,ba ta tha nun,walk
+jim,جَ,جَ جِ جُ,,,alif,ha,ha kha,jim kha,walk
+ha,حِ,حَ حِ حُ,,,ra,kha,jim kha,,walk
+kha,خُ,خَ خِ خُ,,,waw,ha,ha jim,jim kha,pop
+dal,دُ,دَ دِ دُ,,,sin,dhal,dhal ra,,walk
+dhal,ذُ,ذَ ذِ ذُ,,,kaf,dal,dal zay,dhal zay,pop
+ra,رُ,رَ رِ رُ,,,ayn,zay,zay waw,,roll
+zay,زَ,زَ زِ زُ,,,sad,ra,ra dhal,dhal zay,grow
+sin,سَ,سَ سِ سُ,,,alif,shin,shin sad,,drive
+shin,شَ,شَ شِ شُ,,,haa,sin,sin dad,shin dad,rise
+sad,صَ,صَ صِ صُ,,,alif,dad,dad sin,,hop
+dad,ضِ,ضَ ضِ ضُ,,,lam,sad,sad zah,shin dad,hop
+tah,طَا,طَ طِ طُ,,,nun,zah,zah sad,,fly
+zah,ظَ,ظَ ظِ ظُ,,,ra,tah,tah dad,zah ghayn,fly
+ayn,عِ,عَ عِ عُ,,,ba,ghayn,ghayn ha,,grow
+ghayn,غَ,غَ غِ غُ,,,dal,ayn,ayn kha,zah ghayn,hop
+fa,فَ,فَ فِ فُ,,,sin,qaf,qaf waw,fa qaf,walk
+qaf,قَ,قَ قِ قُ,,,alif,fa,fa nun,fa qaf,rise
+kaf,كُ,كَ كِ كُ,,,mim,lam,lam dal,,roll
+lam,لَيْ,لَ لِ لُ,,,ayn,alif,alif kaf,,roll
+mim,مَوْ,مَ مِ مُ,,,ba,haa,haa waw,,pop
+nun,نَجْ,نَ نِ نُ,,,kaf,ba,ba ta,ba ta tha nun,rise
+haa,هِ,هَ هِ هُ,,,sin,mim,mim waw,,rise
+waw,وَرْ,وَ وِ وُ,نُور,نُو,tha,ra,ra fa,,grow
+ya,يَ,يَ يِ يُ,فِيل,فِي,alif,ba,ba ta,,wave

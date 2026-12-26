@@ -1,0 +1,11 @@
+الصوت المستعمل في التطبيق صوت آلي، وليس تسجيلًا لشخص.
+
+Voice clips generated with the Piper text-to-speech voice "ar_JO-clartts-medium".
+The voice was trained on the ClArTTS corpus (Classical Arabic Text-to-Speech),
+licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+A. Kulkarni, A. Kulkarni, S. A. M. Shatnawi, H. Aldarmaki,
+"ClArTTS: An Open-Source Classical Arabic Text-to-Speech Corpus", Interspeech 2023.
+
+Changes: new sentences were synthesised from the voice model, trimmed and level-adjusted.

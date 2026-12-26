@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <path d="M134 226 L170 240 C162 262 148 278 136 288 C138 304 143 320 146 334 L131 337 C124 318 119 302 117 284 C126 266 134 248 134 226 Z" fill="#B97B4B"/>
+  <path d="M130 333 L147 330 C150 338 152 344 151 349 L133 351 C130 346 129 340 130 333 Z" fill="#5F3F2A"/>
+  <path d="M222 226 L270 230 C268 252 260 272 258 288 C258 310 252 334 250 352 L235 352 C236 332 240 308 241 286 C232 268 222 250 222 226 Z" fill="#B97B4B"/>
+  <path d="M234 348 L251 348 L252 366 L231 366 Z" fill="#5F3F2A"/>
+  <path d="M300 190 C318 190 330 204 330 222 C330 234 324 240 318 242 C314 230 312 220 302 212 Z" fill="#5F3F2A"/>
+  <path d="M108 92 C96 66 112 50 114 24 C130 46 120 70 126 90 Z" fill="#8B5E3C"/>
+  <path d="M130 200 C150 180 206 186 248 180 C286 174 314 188 316 216 C317 240 300 252 280 254 C240 260 200 268 168 262 C138 256 124 226 130 200 Z" fill="#D89A58"/>
+  <path d="M146 240 C180 252 240 246 284 236 C290 244 286 252 278 254 C240 260 200 268 168 262 C158 258 150 250 146 240 Z" fill="#F7E6CC"/>
+  <path d="M150 230 C190 246 240 238 282 224 C286 230 286 235 284 238 C240 252 186 256 152 243 C149 239 149 234 150 230 Z" fill="#5F3F2A" opacity="0.85"/>
+  <path d="M252 210 C258 246 276 266 290 288 C288 312 282 334 280 352 L296 352 C301 332 307 308 308 286 C304 266 316 240 316 212 C300 190 262 190 252 210 Z" fill="#D89A58"/>
+  <path d="M300 222 C304 240 296 260 300 284 C300 310 292 334 290 352 L296 352 C301 332 307 308 308 286 C304 266 316 240 316 212 Z" fill="#B97B4B" opacity="0.6"/>
+  <path d="M279 348 L297 348 L299 366 L276 366 Z" fill="#5F3F2A"/>
+  <path d="M146 232 C158 226 176 228 186 236 C184 268 176 292 174 310 L174 352 L159 352 C158 330 157 320 156 308 C152 286 146 262 146 232 Z" fill="#D89A58"/>
+  <path d="M176 246 L186 238 C184 268 176 292 174 310 L174 352 L167 352 C167 330 166 318 167 306 C170 284 176 266 176 246 Z" fill="#B97B4B" opacity="0.6"/>
+  <path d="M158 348 L175 348 L177 366 L155 366 Z" fill="#5F3F2A"/>
+  <path d="M124 214 C122 184 118 158 110 134 L154 112 C160 148 176 176 206 188 C214 224 196 244 170 246 C144 248 126 236 124 214 Z" fill="#D89A58"/>
+  <path d="M124 214 C122 184 118 158 110 134 L128 134 C134 170 140 204 152 244 C136 240 125 230 124 214 Z" fill="#F7E6CC"/>
+  <path d="M140 104 C156 82 180 74 204 78 C200 100 178 118 150 118 Z" fill="#B97B4B"/>
+  <path d="M152 106 C164 92 180 86 194 85 C188 98 172 108 154 110 Z" fill="#F3A79A"/>
+  <path d="M152 100 C142 80 112 82 98 98 C84 114 64 122 52 134 C44 146 54 160 70 160 C92 160 114 158 132 150 C152 142 160 120 152 100 Z" fill="#D89A58"/>
+  <path d="M88 146 C76 140 62 132 54 132 C44 144 54 160 70 160 C92 160 114 158 132 150 C118 152 102 152 88 146 Z" fill="#F7E6CC"/>
+  <path d="M118 118 C104 126 88 136 80 142 C74 140 70 136 68 132 C84 126 98 118 108 108 Z" fill="#5F3F2A" opacity="0.75"/>
+  <path d="M52 134 C56 130 62 128 66 130 C66 138 60 142 51 141 C50 138 50 136 52 134 Z" fill="#5F3F2A"/>
+  <path d="M64 151 C72 153 80 151 86 147" fill="none" stroke="#8B5E3C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  <ellipse cx="119" cy="113" rx="10" ry="13" fill="#22405A"/>
+  <circle cx="122.5" cy="107.54" r="4.2" fill="#FFFAF0"/>
+  <ellipse cx="134" cy="134" rx="11" ry="7" fill="#E8705A" opacity="0.35"/>
+  <path d="M126 94 C120 64 150 56 164 26 C174 56 148 68 146 94 Z" fill="#5F3F2A"/>
+  <path d="M128 80 L146 82 M133 69 L149 73 M141 59 L156 64" fill="none" stroke="#E9BA80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  <path d="M112 76 L122 76 M113 63 L121 64" fill="none" stroke="#E9BA80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  <path d="M204 194 C236 194 262 188 284 190" fill="none" stroke="#FFFAF0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+  <path d="M158 150 C164 168 176 184 192 194" fill="none" stroke="#FFFAF0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+  <path d="M282 206 C290 212 294 222 294 232" fill="none" stroke="#FFFAF0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.25"/>
+</svg>

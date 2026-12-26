@@ -1,0 +1,21 @@
+<!-- مولّد من art/ بواسطة tools/svg2vd.py. عدّل ملف SVG لا هذا الملف. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp" android:height="200dp"
+    android:viewportWidth="400" android:viewportHeight="400">
+  <path android:pathData="M284 92 C300 190 280 268 204 326 C192 336 190 352 206 360 C306 346 366 226 318 90 Z" android:fillColor="#D98E2B"/>
+  <path android:pathData="M300 92 C318 190 296 276 226 332 C262 306 318 226 312 92 Z" android:fillColor="#F4B942" android:fillAlpha="0.9"/>
+  <path android:pathData="M204 326 C192 336 190 352 206 360 C214 359 221 357 228 354 C220 346 214 334 214 318 Z" android:fillColor="#5F3F2A"/>
+  <path android:pathData="M270 88 C272 178 220 246 120 262 C104 266 98 282 110 292 C214 314 312 226 308 90 Z" android:fillColor="#EDAA38"/>
+  <path android:pathData="M286 92 C290 190 224 268 122 278 C226 280 302 200 298 92 Z" android:fillColor="#F7CB6B" android:fillAlpha="0.95"/>
+  <path android:pathData="M120 262 C104 266 98 282 110 292 C117 293 125 294 133 294 C128 284 128 272 134 259 Z" android:fillColor="#5F3F2A"/>
+  <path android:pathData="M256 84 C244 142 180 184 84 180 C66 180 56 196 66 208 C170 244 282 206 298 88 Z" android:fillColor="#F4B942"/>
+  <path android:pathData="M66 208 C170 244 282 206 298 88 L286 88 C266 178 170 220 66 200 C64 203 64 206 66 208 Z" android:fillColor="#D98E2B" android:fillAlpha="0.55"/>
+  <path android:pathData="M84 180 C66 180 56 196 66 208 C73 210 81 212 89 214 C84 204 86 190 94 181 Z" android:fillColor="#5F3F2A"/>
+  <path android:pathData="M262 110 C248 152 200 188 128 194" android:strokeColor="#FBE3A0" android:strokeWidth="11" android:strokeAlpha="0.75" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+  <path android:pathData="M292 220 C286 238 274 256 262 268" android:strokeColor="#FFFAF0" android:strokeWidth="6" android:strokeAlpha="0.3" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+  <path android:pathData="M252 92 C254 70 262 50 270 32 C282 24 300 28 306 38 C306 58 312 76 322 94 C300 112 272 110 252 92 Z" android:fillColor="#8B5E3C"/>
+  <path android:pathData="M290 28 C298 29 304 33 306 38 C306 58 312 76 322 94 C314 101 304 105 294 106 C296 78 294 50 290 28 Z" android:fillColor="#5F3F2A" android:fillAlpha="0.6"/>
+  <path android:pathData="M271,34a17,8 0 1,0 34,0a17,8 0 1,0 -34,0z" android:fillColor="#C98455"/>
+  <path android:pathData="M272 56 C268 68 266 78 266 88" android:strokeColor="#FFFAF0" android:strokeWidth="5" android:strokeAlpha="0.3" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+  <path android:pathData="M150 204 L168 202 M214 236 L226 226" android:strokeColor="#8B5E3C" android:strokeWidth="5" android:strokeAlpha="0.45" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+</vector>
