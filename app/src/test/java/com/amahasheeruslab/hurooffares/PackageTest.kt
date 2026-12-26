@@ -14,6 +14,7 @@ class PackageTest {
 
     @Test
     fun `لكل حرف صورة`() {
+        assertEquals(Catalog.letters.map { it.id }, com.amahasheeruslab.hurooffares.ui.PICTURES.keys.toList())
         for (l in Catalog.letters) assertTrue(l.id, File(root, "app/src/main/res/drawable/pic_${l.id}.xml").exists())
     }
 

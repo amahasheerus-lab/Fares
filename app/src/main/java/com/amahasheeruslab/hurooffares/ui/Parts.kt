@@ -1,6 +1,5 @@
 package com.amahasheeruslab.hurooffares.ui
 
-import android.annotation.SuppressLint
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
@@ -33,7 +32,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -46,6 +44,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import com.amahasheeruslab.hurooffares.R
 import com.amahasheeruslab.hurooffares.engine.Letter
 
 /** زر كقطعة ورق سميكة تنضغط تحت الإصبع. */
@@ -114,12 +113,19 @@ fun WideButton(
     }
 }
 
-/** رسوم الكلمات تُختار بمعرّف الحرف من ملفات مولّدة ثابتة الاسم. */
-@SuppressLint("DiscouragedApi")
+/** صورة كلمة كل حرف. قائمة صريحة كي لا يحذفها تقليص الموارد. */
+val PICTURES = mapOf(
+    "alif" to R.drawable.pic_alif, "ba" to R.drawable.pic_ba, "ta" to R.drawable.pic_ta, "tha" to R.drawable.pic_tha,
+    "jim" to R.drawable.pic_jim, "ha" to R.drawable.pic_ha, "kha" to R.drawable.pic_kha, "dal" to R.drawable.pic_dal,
+    "dhal" to R.drawable.pic_dhal, "ra" to R.drawable.pic_ra, "zay" to R.drawable.pic_zay, "sin" to R.drawable.pic_sin,
+    "shin" to R.drawable.pic_shin, "sad" to R.drawable.pic_sad, "dad" to R.drawable.pic_dad, "tah" to R.drawable.pic_tah,
+    "zah" to R.drawable.pic_zah, "ayn" to R.drawable.pic_ayn, "ghayn" to R.drawable.pic_ghayn, "fa" to R.drawable.pic_fa,
+    "qaf" to R.drawable.pic_qaf, "kaf" to R.drawable.pic_kaf, "lam" to R.drawable.pic_lam, "mim" to R.drawable.pic_mim,
+    "nun" to R.drawable.pic_nun, "haa" to R.drawable.pic_haa, "waw" to R.drawable.pic_waw, "ya" to R.drawable.pic_ya,
+)
+
 @Composable
-fun picturePainter(id: String) = LocalContext.current.let { c ->
-    painterResource(remember(id) { c.resources.getIdentifier("pic_$id", "drawable", c.packageName).also { check(it != 0) { id } } })
-}
+fun picturePainter(id: String) = painterResource(PICTURES.getValue(id))
 
 @Composable
 fun Picture(id: String, modifier: Modifier = Modifier, label: String? = null) =

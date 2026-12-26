@@ -98,9 +98,11 @@ def walk(el, inherited, alpha, out, depth):
 def convert(src):
     svg = ET.parse(src).getroot()
     _, _, w, h = svg.attrib["viewBox"].split()
+    # أيقونة الإطلاق 108dp، والبقية لا تزيد على 200dp. الرسم متجه فيبقى حادًا في أي مقاس.
+    unit = (108 if src.stem.startswith("ic_launcher") else 200) / max(float(w), float(h))
     out = ["<!-- مولّد من art/ بواسطة tools/svg2vd.py. عدّل ملف SVG لا هذا الملف. -->",
            '<vector xmlns:android="http://schemas.android.com/apk/res/android"',
-           f'    android:width="{n(float(w) / 2)}dp" android:height="{n(float(h) / 2)}dp"',
+           f'    android:width="{n(float(w) * unit)}dp" android:height="{n(float(h) * unit)}dp"',
            f'    android:viewportWidth="{w}" android:viewportHeight="{h}">']
     for el in svg:
         if isinstance(el.tag, str):

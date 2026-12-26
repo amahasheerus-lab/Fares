@@ -1,6 +1,6 @@
 <!-- مولّد من art/ بواسطة tools/svg2vd.py. عدّل ملف SVG لا هذا الملف. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="600dp" android:height="400dp"
+    android:width="200dp" android:height="133.33dp"
     android:viewportWidth="1200" android:viewportHeight="800">
   <path android:pathData="M0,0h1200v800h-1200z" android:fillColor="#F8EDD8"/>
   <path android:pathData="M0 0 L1200 0 L1200 46 C900 60 400 34 0 54 Z" android:fillColor="#F3E4C8" android:fillAlpha="0.7"/>

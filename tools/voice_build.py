@@ -30,6 +30,7 @@ CARRIERS = {
     "syl": ["ʔˈismaʕ", "nˈaqra.ʔu hˈunaː", "hˈaːðaː sˈa.ut"],
     "word": ["ʔˈunðu.r ʔˈilaː alħˈarf", "hˈaːðihi", "ʔˈismaʕ alkˈalima"],
 }
+TRIES = int(os.environ.get("TRIES", "3"))
 SINGLE = ("name_", "syl_", "word_", "long_", "fa_short", "fa_long", "fares")
 MARKS = "[\u064b-\u0652]"
 
@@ -77,20 +78,20 @@ class Studio:
         return x
 
     def after(self, carrier, p, slow):
-        """ما بعد وقفة الجملة الحاملة، أو None إن لم تظهر وقفة واضحة."""
+        """ما بعد وقفة الجملة الحاملة، أو قائمة فارغة إن لم تظهر وقفة واضحة."""
         base = self.runs(self.synth(carrier + ",", slow))
         want = base[-1][1] - base[0][0]
         x = self.synth(f"{carrier}, {p}", slow)
         r = self.runs(x)
         gaps = [(abs(r[i][1] - r[0][0] - want), i) for i in range(len(r) - 1) if r[i + 1][0] - r[i][1] >= 8]
         if not gaps or min(gaps)[0] > 0.35 * want + 8:
-            return None
+            return []
         i = min(gaps)[1] + 1
-        # نفَس قصير معزول قبل الكلمة ليس منها.
-        while i < len(r) - 1 and r[i][1] - r[i][0] <= 6 and r[i + 1][0] - r[i][1] >= 8:
-            i += 1
         n = self.rate // 100
-        return self.trim(x[(r[i - 1][1] + r[i][0]) // 2 * n:])
+        cut = lambda k: self.trim(x[(r[k - 1][1] + r[k][0]) // 2 * n:])
+        # قد يسبق الكلمة نفَس معزول ليس منها، فنعرض النسختين والسمع الآلي يفصل بينهما.
+        breath = i < len(r) - 1 and r[i][1] - r[i][0] <= 18
+        return [cut(i + 1), cut(i)] if breath else [cut(i)]
 
     def level(self, x):
         active = x[np.abs(x) > 0.02 * np.abs(x).max()]
@@ -136,21 +137,24 @@ def accepts(key, text, heard):
 def takes(studio, key, text):
     p = phonemes(key, text)
     kind = key.split("_")[0]
-    carriers = CARRIERS.get(kind, CARRIERS["syl" if key in ("fa_short", "fa_long") else "word"])
-    for slow in (1.3, 1.15, 1.45):
+    single = kind == "syl" or key in ("fa_short", "fa_long")
+    carriers = CARRIERS["syl" if single else kind if kind in CARRIERS else "word"]
+    for slow in (1.3, 1.15, 1.45, 1.22, 1.38, 1.05):
         for c in carriers:
-            x = studio.after(c, p, slow)
-            if x is not None and len(x) > 0.2 * studio.rate:
-                yield x
+            cuts = studio.after(c, p, slow)
+            # المقطع المفرد نفَس واحد، فالجزء المعزول قبله ليس منه.
+            for x in cuts[:1] if single else cuts:
+                if len(x) > 0.2 * studio.rate:
+                    yield x
 
 
 def build(studio, key, text):
     if not key.startswith(SINGLE):
         best = None
-        for slow in (1.18, 1.25, 1.1):
+        for slow in (1.18, 1.25, 1.1, 1.3, 1.15, 1.22)[:TRIES]:
             x = studio.trim(studio.synth(phonemes(key, text), slow))
             heard = studio.hear(x, lead=False)
-            ok = heard.replace(" ", "") == bare(text).replace(" ", "")
+            ok = heard.replace(" ", "") in (bare(text).replace(" ", ""), bare(text).replace("حرف ال", "حرف").replace(" ", ""))
             best = best if best and not ok else (x, heard, ok, "")
             if ok:
                 break
@@ -160,7 +164,7 @@ def build(studio, key, text):
         want = kind[1]
     best, score = None, -1
     # التعرف الآلي ضعيف مع المقطع المفرد، فتكفي له محاولات أقل ويُعتمد قياس الحركة.
-    for x in islice(takes(studio, key, text), 5 if key.startswith("syl_") else 9):
+    for x in islice(takes(studio, key, text), 5 if key.startswith("syl_") else 3 * TRIES):
         heard = studio.hear(x)
         ok = accepts(key, text, heard)
         note, good = "", True
@@ -180,7 +184,7 @@ def main():
     model, out, *only = sys.argv[1:]
     studio, out = Studio(model), Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    rows = [r for r in csv.DictReader((root / "content/voice.csv").open(encoding="utf-8")) if not only or re.match(only[0], r["key"])]
+    rows = [r for r in csv.DictReader((root / "content/voice.csv").open(encoding="utf-8")) if not only or re.fullmatch(only[0], r["key"])]
     part, parts = map(int, os.environ.get("PART", "0/1").split("/"))
     with (out / f"log-{os.getpid()}.csv").open("w", encoding="utf-8") as log:
         for r in rows[part::parts]:

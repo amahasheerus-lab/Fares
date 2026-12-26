@@ -1,6 +1,6 @@
 <!-- مولّد من art/ بواسطة tools/svg2vd.py. عدّل ملف SVG لا هذا الملف. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="216dp" android:height="216dp"
+    android:width="108dp" android:height="108dp"
     android:viewportWidth="432" android:viewportHeight="432">
   <group android:translateX="43" android:translateY="30">
     <group android:scaleX="0.8" android:scaleY="0.8">
