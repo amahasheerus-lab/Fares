@@ -107,6 +107,4 @@ dependencies {
     androidTestImplementation(libs.compose.ui.test)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.ext)
-    // أداة اختبار Compose تجلب 3.5.0 القديمة، وهذا إصدار المشغّل 1.7.0 نفسه.
-    androidTestImplementation(libs.androidx.test.espresso)
 }

@@ -68,7 +68,8 @@ device_test() {
 # مركز عنصر في الشاشة الحالية حسب وصفه، من شجرة إتاحة الوصول.
 center() {
   adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || true
-  adb exec-out cat /sdcard/ui.xml 2> /dev/null | python3 -c '
+  adb exec-out cat /sdcard/ui.xml 2> /dev/null > device-out/ui.xml || true
+  python3 -c '
 import re, sys
 t = sys.stdin.read()
 for n in re.findall(r"<node [^>]*>", t):
@@ -76,7 +77,18 @@ for n in re.findall(r"<node [^>]*>", t):
         a, b, c, d = map(int, re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", n).groups())
         print((a + c) // 2, (b + d) // 2)
         break
-' "$1"
+' "$1" < device-out/ui.xml
+}
+
+# اتجاه نافذة التطبيق الفعلي في آخر شجرة قرأها center.
+shape() {
+  python3 -c '
+import re, sys
+m = re.search(r"<node [^>]*package=\"" + re.escape(sys.argv[1]) + r"\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", sys.stdin.read())
+if m:
+    a, b, c, d = map(int, m.groups())
+    print("wide" if c - a > d - b else "tall")
+' "$pkg" < device-out/ui.xml
 }
 
 frames() { adb shell dumpsys gfxinfo "$pkg" | tr -d '\r' | sed -n 's/^Total frames rendered: //p' | head -1; }
@@ -85,7 +97,7 @@ frames() { adb shell dumpsys gfxinfo "$pkg" | tr -d '\r' | sed -n 's/^Total fram
 # بعد كل تدوير يجب أن تبقى الشاشة وأن يستمر الرسم وأن تبقى العملية نفسها.
 # يعزل التجمّد فقط. حفظ الضربة واحتسابها مرة واحدة يحكم عليهما DeviceTest.
 plain_rotation() {
-  local spot before pid i n want="لوحة كتابة حرف"
+  local spot before pid i n was="" is want="لوحة كتابة حرف"
   adb shell pm clear "$pkg" > /dev/null
   adb shell settings put system accelerometer_rotation 0
   adb shell settings put system user_rotation 0
@@ -111,6 +123,10 @@ plain_rotation() {
     fi
     spot=$(center "$want")
     [ -n "$spot" ] || { echo "FAILED: اختفى «$want» قبل التدوير $i"; return 1; }
+    is=$(shape)
+    # طلب التدوير وحده لا يكفي دليلًا: يجب أن ينقلب شكل النافذة منذ المحاولة السابقة.
+    [ -n "$is" ] && [ "$is" != "$was" ] || { echo "FAILED: بقي الاتجاه «$is» قبل التدوير $i"; return 1; }
+    was="$is"
     # shellcheck disable=SC2086
     [ "$i" -ge 7 ] || adb shell input swipe $spot ${spot% *} $((${spot#* } + 60)) 200
     adb shell settings put system user_rotation $((i % 2))
@@ -118,14 +134,16 @@ plain_rotation() {
     before=$(frames)
     sleep 2
     n=$(($(frames) - before))
-    echo "plain rotation $i: frames in 2s = $n"
+    echo "plain rotation $i: from $was, frames in 2s = $n"
     if [ "$n" -lt 10 ] || [ "$(adb shell pidof "$pkg" | tr -d '\r')" != "$pid" ]; then
       explain_hang "تدوير التطبيق دون أداة اختبار، المحاولة $i" || true
       return 1
     fi
   done
-  adb shell settings put system user_rotation 0
-  echo "PLAIN ROTATION OK"
+  spot=$(center "$want")
+  is=$(shape)
+  [ -n "$spot" ] && [ "$is" != "$was" ] || { echo "FAILED: بعد آخر تدوير: الاتجاه «$is» والزر «$spot»"; return 1; }
+  echo "PLAIN ROTATION OK, ended $is with «$want»"
 }
 
 suite=0
@@ -137,7 +155,7 @@ adb logcat -d -s AndroidRuntime:E Fares:W > device-out/errors.txt
 
 plain_rotation
 
-# الدوران أهم حالة لحفظ عمل الطفل. علق الاختبار هنا 3 مرات من نحو 15 على التابلت، فيُكرر بما يكفي ليظهر.
+# الدوران أهم حالة لحفظ عمل الطفل، وعيوبه تتوقف على التوقيت، فيُكرر بما يكفي ليظهر.
 for i in $(seq 1 16); do
   device_test "device-out/rotation-$i.txt" 1 60 -e class com.amahasheeruslab.hurooffares.DeviceTest#rotationKeepsHalfStrokeAndDoesNotDoubleCredit
 done
