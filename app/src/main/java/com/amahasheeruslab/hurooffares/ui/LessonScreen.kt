@@ -267,8 +267,17 @@ fun rememberToken(model: AppModel): () -> Long {
 @Composable
 private fun rememberBoard(letter: Letter, guide: Guide, start: SessionSnapshot? = null): BoardState = rememberSaveable(
     saver = Saver<BoardState, String>(
-        save = { it.session.snapshot().encode() },
-        restore = { text -> BoardState(letter, guide).apply { SessionSnapshot.decode(text)?.let(session::restore); dotHint = session.dots.mistakes >= 2; touched() } },
+        // ظهور التلميح يحدد عمل الضغطة التالية على «ساعدني»، فيُحفظ كما هو.
+        save = { (if (it.dotHint) "1" else "0") + it.session.snapshot().encode() },
+        restore = { text ->
+            BoardState(letter, guide).apply {
+                SessionSnapshot.decode(text.drop(1))?.let {
+                    session.restore(it)
+                    dotHint = text[0] == '1'
+                }
+                touched()
+            }
+        },
     ),
 ) { BoardState(letter, guide).apply { start?.let(session::restore); touched() } }
 

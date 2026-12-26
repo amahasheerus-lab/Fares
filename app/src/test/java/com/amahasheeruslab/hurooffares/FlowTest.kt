@@ -242,6 +242,20 @@ class FlowTest {
     }
 
     @Test
+    fun `تلميح النقاط يبقى بعد الدوران والضغطة الثانية تضع النقطة`() {
+        openBa()
+        rule.onAllNodesWithContentDescription("نضع النقاط")[0].performClick()
+        rule.waitForIdle()
+        tap("ساعدني في هذه الخطوة")
+        assertEquals(listOf("dots_1_below"), speaker.said.last())
+        assertEquals(Tally(), saved()["ba"][Activity.DOTS])
+        rule.activityRule.scenario.recreate()
+        rule.waitForIdle()
+        tap("ساعدني في هذه الخطوة")
+        assertEquals(Tally(0, 1), saved()["ba"][Activity.DOTS])
+    }
+
+    @Test
     fun `استراحة بعد ثلاثة أنشطة ولا شيء يبدأ وحده`() {
         openBa()
         repeat(3) {
