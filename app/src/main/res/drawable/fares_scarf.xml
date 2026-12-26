@@ -1,0 +1,8 @@
+<!-- مولّد من art/ بواسطة tools/svg2vd.py. عدّل ملف SVG لا هذا الملف. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp" android:height="200dp"
+    android:viewportWidth="400" android:viewportHeight="400">
+  <path android:pathData="M136 212 C160 234 204 234 238 214 C244 224 244 236 238 244 C204 262 162 260 138 240 C132 232 132 222 136 212 Z" android:fillColor="#E8705A"/>
+  <path android:pathData="M168 248 C160 268 152 282 138 292 C152 298 164 296 172 290 C178 296 188 298 198 294 C194 278 194 262 196 250 Z" android:fillColor="#C4513F"/>
+  <path android:pathData="M146 224 C168 238 202 238 230 226" android:strokeColor="#FFFAF0" android:strokeWidth="5" android:strokeAlpha="0.5" android:strokeLineCap="round"/>
+</vector>
