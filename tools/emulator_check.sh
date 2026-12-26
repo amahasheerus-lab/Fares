@@ -82,9 +82,10 @@ for n in re.findall(r"<node [^>]*>", t):
 frames() { adb shell dumpsys gfxinfo "$pkg" | tr -d '\r' | sed -n 's/^Total frames rendered: //p' | head -1; }
 
 # التطبيق كما يستعمله الطفل، دون أداة اختبار داخل عمليته: لمسة، نصف ضربة، ثم تدوير متكرر.
-# بعد كل تدوير يجب أن تبقى اللوحة وأن يستمر الرسم وأن تبقى العملية نفسها.
+# بعد كل تدوير يجب أن تبقى الشاشة وأن يستمر الرسم وأن تبقى العملية نفسها.
+# يعزل التجمّد فقط. حفظ الضربة واحتسابها مرة واحدة يحكم عليهما DeviceTest.
 plain_rotation() {
-  local spot before pid i n
+  local spot before pid i n want="لوحة كتابة حرف"
   adb shell pm clear "$pkg" > /dev/null
   adb shell settings put system accelerometer_rotation 0
   adb shell settings put system user_rotation 0
@@ -96,11 +97,22 @@ plain_rotation() {
   adb shell input tap $spot
   sleep 4
   pid=$(adb shell pidof "$pkg" | tr -d '\r')
-  for i in $(seq 1 12); do
-    spot=$(center "لوحة كتابة حرف")
-    [ -n "$spot" ] || { echo "FAILED: اختفت اللوحة قبل التدوير $i"; return 1; }
+  for i in $(seq 1 20); do
+    if [ "$i" -eq 7 ]; then
+      # إكمال الجسم ثم النقطة بزر المساعدة، ليتكرر التدوير والحرف مكتمل ومشهده يتحرك.
+      for _ in 1 2; do
+        spot=$(center "ساعدني في هذه الخطوة")
+        [ -n "$spot" ] || { echo "FAILED: لم يظهر زر المساعدة"; return 1; }
+        # shellcheck disable=SC2086
+        adb shell input tap $spot
+        sleep 1
+      done
+      want="مرة أخرى"
+    fi
+    spot=$(center "$want")
+    [ -n "$spot" ] || { echo "FAILED: اختفى «$want» قبل التدوير $i"; return 1; }
     # shellcheck disable=SC2086
-    adb shell input swipe $spot ${spot% *} $((${spot#* } + 60)) 200
+    [ "$i" -ge 7 ] || adb shell input swipe $spot ${spot% *} $((${spot#* } + 60)) 200
     adb shell settings put system user_rotation $((i % 2))
     sleep 1
     before=$(frames)
@@ -125,8 +137,8 @@ adb logcat -d -s AndroidRuntime:E Fares:W > device-out/errors.txt
 
 plain_rotation
 
-# الدوران أهم حالة لحفظ عمل الطفل وقد علق مرتين على التابلت، فيُكرر للتأكد من ثباته.
-for i in 1 2 3 4 5 6; do
+# الدوران أهم حالة لحفظ عمل الطفل. علق الاختبار هنا 3 مرات من نحو 15 على التابلت، فيُكرر بما يكفي ليظهر.
+for i in $(seq 1 16); do
   device_test "device-out/rotation-$i.txt" 1 60 -e class com.amahasheeruslab.hurooffares.DeviceTest#rotationKeepsHalfStrokeAndDoesNotDoubleCredit
 done
 
