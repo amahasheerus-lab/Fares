@@ -16,6 +16,9 @@ adb install -r "$apk"
 adb install -r "$test_apk"
 
 adb shell am instrument -w "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee device-out/instrumentation.txt
+# قبل الحكم وقبل pm clear الذي يمسح اللقطات.
+adb pull "/sdcard/Android/data/$pkg/files/shots" device-out/shots || true
+adb logcat -d -s AndroidRuntime:E Fares:W > device-out/errors.txt
 grep -q '^OK (' device-out/instrumentation.txt
 
 adb shell pm clear "$pkg"
@@ -31,6 +34,5 @@ adb shell run-as "$pkg" ls no_backup > device-out/files-before.txt || true
 adb install -r "$apk"
 adb shell run-as "$pkg" ls no_backup > device-out/files-after.txt || true
 diff device-out/files-before.txt device-out/files-after.txt
-adb pull "/sdcard/Android/data/$pkg/files/shots" device-out/shots || true
 adb logcat -d -s AndroidRuntime:E Fares:W > device-out/errors.txt
 ! grep -q 'FATAL EXCEPTION' device-out/errors.txt

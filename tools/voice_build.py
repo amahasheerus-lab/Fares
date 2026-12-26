@@ -93,6 +93,16 @@ class Studio:
         breath = i < len(r) - 1 and r[i][1] - r[i][0] <= 18
         return [cut(i + 1), cut(i)] if breath else [cut(i)]
 
+    def before(self, carrier, p, slow):
+        """الكلمة في أول الجملة قبل الوقفة: بداية أنظف حين يسبق الحرف الأول نفَس."""
+        x = self.synth(f"{p.rstrip('.')}, {carrier}.", slow)
+        r = self.runs(x)
+        gaps = [(r[i + 1][0] - r[i][1], i) for i in range(len(r) - 1) if r[i][1] - r[0][0] <= 110]
+        if not gaps or max(gaps)[0] < 9:
+            return []
+        i = max(gaps)[1]
+        return [self.trim(x[:(r[i][1] + r[i + 1][0]) // 2 * (self.rate // 100)])]
+
     def level(self, x):
         active = x[np.abs(x) > 0.02 * np.abs(x).max()]
         x = x * (0.11 / np.sqrt(np.mean(active**2)))
@@ -143,7 +153,7 @@ def takes(studio, key, text):
         for c in carriers:
             cuts = studio.after(c, p, slow)
             # المقطع المفرد نفَس واحد، فالجزء المعزول قبله ليس منه.
-            for x in cuts[:1] if single else cuts:
+            for x in [*studio.before(c, p, slow), *(cuts[:1] if single else cuts)]:
                 if len(x) > 0.2 * studio.rate:
                     yield x
 
@@ -164,7 +174,7 @@ def build(studio, key, text):
         want = kind[1]
     best, score = None, -1
     # التعرف الآلي ضعيف مع المقطع المفرد، فتكفي له محاولات أقل ويُعتمد قياس الحركة.
-    for x in islice(takes(studio, key, text), 5 if key.startswith("syl_") else 3 * TRIES):
+    for x in islice(takes(studio, key, text), 2 * TRIES if key.startswith("syl_") else 4 * TRIES):
         heard = studio.hear(x)
         ok = accepts(key, text, heard)
         note, good = "", True

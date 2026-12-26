@@ -148,37 +148,40 @@ fun LessonScreen(model: AppModel, letter: Letter) {
                 }
             }
         }
-        if (sp.wide) {
-            Row(Modifier.fillMaxSize().padding(10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Column(
-                    Modifier.width(if (sp.tablet) 300.dp else 236.dp).fillMaxHeight().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        IconPaper(Icons.back, "رجوع", { model.back() })
-                        if (done) {
-                            IconPaper(Icons.again, "مرة أخرى", { proceed { go(stage) } })
-                            IconPaper(Icons.home, "إلى البيت", { model.open(Screen.Home) })
-                        }
+        // النشاط يُستدعى من موضع واحد في الوضعين. حالته المحفوظة مرتبطة بموضعه، فلو تفرّع لضاع نصف الحرف عند الدوران.
+        val gap = Arrangement.spacedBy(if (sp.wide) 12.dp else 10.dp)
+        Row(
+            Modifier.fillMaxSize().padding(horizontal = if (sp.wide) 10.dp else 12.dp, vertical = if (sp.wide) 10.dp else 8.dp),
+            horizontalArrangement = gap,
+        ) {
+            if (sp.wide) Column(
+                Modifier.width(if (sp.tablet) 300.dp else 236.dp).fillMaxHeight().verticalScroll(rememberScrollState()),
+                verticalArrangement = gap,
+            ) {
+                Row(horizontalArrangement = gap) {
+                    IconPaper(Icons.back, "رجوع", { model.back() })
+                    if (done) {
+                        IconPaper(Icons.again, "مرة أخرى", { proceed { go(stage) } })
+                        IconPaper(Icons.home, "إلى البيت", { model.open(Screen.Home) })
                     }
-                    header(Modifier.fillMaxWidth())
-                    actions(Modifier.fillMaxWidth())
                 }
-                body(Modifier.weight(1f).fillMaxHeight())
-                StageBar(letter, stage, if (sp.height < 440.dp) 2 else 1, Modifier.fillMaxHeight()) { go(it) }
+                header(Modifier.fillMaxWidth())
+                actions(Modifier.fillMaxWidth())
             }
-        } else {
-            Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = gap) {
+                if (!sp.wide) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     IconPaper(Icons.back, "رجوع", { model.back() })
                     header(Modifier.weight(1f))
                 }
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     body(Modifier.fillMaxSize())
-                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(72.dp), contentAlignment = Alignment.Center) { actions(Modifier.fillMaxWidth()) }
+                    if (!sp.wide) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(72.dp), contentAlignment = Alignment.Center) {
+                        actions(Modifier.fillMaxWidth())
+                    }
                 }
-                StageBar(letter, stage, 0, Modifier.fillMaxWidth()) { go(it) }
+                if (!sp.wide) StageBar(letter, stage, 0, Modifier.fillMaxWidth()) { go(it) }
             }
+            if (sp.wide) StageBar(letter, stage, if (sp.height < 440.dp) 2 else 1, Modifier.fillMaxHeight()) { go(it) }
         }
         if (rest) RestCard(
             onGo = {

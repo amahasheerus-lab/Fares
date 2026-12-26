@@ -123,6 +123,35 @@ class FlowTest {
         rule.onNodeWithContentDescription("مرة أخرى").assertIsDisplayed()
     }
 
+    /** دوران حقيقي يغيّر تخطيط الشاشة، لا إعادة إنشاء في الاتجاه نفسه. */
+    @Test
+    fun `تغيير الاتجاه يحفظ النشاط الجاري في كل مرحلة`() {
+        fun turn(q: String) {
+            RuntimeEnvironment.setQualifiers(q)
+            rule.activityRule.scenario.recreate()
+            rule.waitForIdle()
+        }
+        val land = "ar-w891dp-h411dp-land-xhdpi"
+        val port = "ar-w411dp-h891dp-port-xhdpi"
+        turn(port)
+        openBa()
+        rule.trace(ba, to = 0.5f)
+        turn(land)
+        rule.trace(ba, from = 0.47f)
+        turn(port)
+        rule.dot(ba, ba.tracks.dots[0].center)
+        assertEquals(Tally(1, 0), saved()["ba"][Activity.TRACE])
+        turn(land)
+        assertEquals(Tally(1, 0), saved()["ba"][Activity.TRACE])
+        // خطأ واحد قبل الدوران يبقى محسوبًا بعده.
+        rule.onAllNodesWithContentDescription("أين الحرف؟")[0].performClick()
+        rule.waitForIdle()
+        tap("حرف السين")
+        turn(port)
+        tap("حرف الباء")
+        assertEquals(Tally(0, 1), saved()["ba"][Activity.RECOGNIZE])
+    }
+
     @Test
     fun `إلغاء النظام للمس يحفظ الجزء ولا يضع نقطة`() {
         openBa()

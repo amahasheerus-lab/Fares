@@ -94,7 +94,7 @@ PHRASES = {
     "listen_again": "ʔˈismaʕ mˈarratan ʔˈuχraː.",
     "look": "ʔˈunðu.r ʔˈilaː alħˈarf.",
     "free": "ʔˈursumi alħˈarfa kˈamaː tuħˈibb.",
-    "compare": "qˈaːrin rˈasmaka bilmiθˈaːl.",
+    "compare": "qˈaːrin mˈaʕa almiθˈaːl.",
     "rest": "hˈajjaː nastarˈiːħu qalˈiːlaː.",
     "station": "rˈattibi alħurˈuːfa linˈaktuba: fˈaːris.",
     "fares": "fˈaːris.",
