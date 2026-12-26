@@ -112,6 +112,6 @@ def phonemes(key, text):
         first = segments(name.replace("\u0652", "", 1))[0][0]
         # ال الشمسية تُدغم فيها اللام.
         sun = "\u0651" in name[:3]
-        return f"ʔˈaina ħˈarfu a{first if sun else 'l'}{body}?"
+        return f"ʔˈaina ħˈarfu a{first if sun else 'l'}{body}."  # سؤال «أين» ينزل صوته، وعلامة الاستفهام تضيف صوتًا بعد الهمزة
     end = "" if key.startswith("syl_") or key in ("fa_short", "fa_long") else "."
     return "، ".join(say(w) for w in text.split("، ")).replace("،", ",") + end

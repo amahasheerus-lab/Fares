@@ -7,22 +7,22 @@ well_1,أَحْسَنْت!,احسنت,ok,,0.86,pending
 well_2,رَائِع!,رائع,ok,,0.84,pending
 well_3,مَا أَجْمَلَ هَذَا الْحَرْف!,ما اجمل هذا الحرف,ok,,1.23,pending
 calm,نُجَرِّبُ مَرَّةً أُخْرَى بِهُدُوء.,نجرب مره اخري بهدوء,ok,,2.68,pending
-dot_same,هُنَا نُقْطَة. ضَعِ الْأُخْرَى بِجَانِبِهَا.,هنا نقطه قائل اخري بجانبها,review,,2.74,pending
+dot_same,هُنَا نُقْطَة. ضَعِ الْأُخْرَى بِجَانِبِهَا.,هنا نقطه ضعي الاخري بجانبها,review,,2.87,pending
 dots_1_above,نُقْطَةٌ وَاحِدَةٌ فَوْق.,نقطه واحده فوق,ok,,2.36,pending
 dots_1_below,نُقْطَةٌ وَاحِدَةٌ تَحْت.,نقطه واحده تحت,ok,,2.43,pending
 dots_1_inside,نُقْطَةٌ وَاحِدَةٌ فِي الدَّاخِل.,نقطه واحده في الداخل,ok,,2.31,pending
-dots_2_above,نُقْطَتَانِ فَوْق.,نقطه تاني فوق,review,,1.17,pending
-dots_2_below,نُقْطَتَانِ تَحْت.,مقطه تاني تحت,review,,1.27,pending
+dots_2_above,نُقْطَتَانِ فَوْق.,نقطه تاني فوق,review,,1.20,pending
+dots_2_below,نُقْطَتَانِ تَحْت.,نقطه تاني تحت,review,,1.21,pending
 dots_3_above,ثَلَاثُ نِقَاطٍ فَوْق.,ثلاث نقاط فوق,ok,,1.57,pending
-put_dots,ضَعِ النِّقَاطَ لِحَرْف,ظعني انني قاطل حرف,review,,1.81,pending
+put_dots,ضَعِ النِّقَاطَ لِحَرْف,ضعي اني قاطل حرف,review,,1.84,pending
 listen_again,اِسْمَعْ مَرَّةً أُخْرَى.,اسمع مره اخري,ok,,1.69,pending
 look,اُنْظُرْ إِلَى الْحَرْف.,انظر الي الحرف,ok,,1.35,pending
-free,اُرْسُمِ الْحَرْفَ كَمَا تُحِبّ.,ارسم الحرفه كما تحدد,review,,1.70,pending
-compare,قَارِنْ مَعَ الْمِثَال.,قال رسمك بالمثال,review,,1.76,pending
+free,اُرْسُمِ الْحَرْفَ كَمَا تُحِبّ.,ارسم الحرفه كما تحب,review,,1.79,pending
+compare,قَارِنْ مَعَ الْمِثَال.,قارن مع المثال,ok,,1.45,pending
 rest,هَيَّا نَسْتَرِيحُ قَلِيلًا.,هيا نستريح قليلا,ok,,1.75,pending
 station,رَتِّبِ الْحُرُوفَ لِنَكْتُبَ: فَارِس.,رتب الحروف لنكتب فارس,ok,,2.58,pending
 fares,فَارِس.,فارس,ok,,0.74,pending
-fa_short,فَ,,review,,0.41,pending
+fa_short,فَ,ف,ok,a F1=632 F2=1350 ok,0.63,pending
 fa_long,فَا,ف,ok,,0.47,pending
 fa_forms,الْفَاءُ وَحْدَهَا لَهَا ذَيْل، وَفِي فَارِس تُمْسِكُ بِالْأَلِف.,الفاء وحدها لها ذيل وفي فارس تمسك بالالف,ok,,3.76,pending
 name_alif,أَلِف,الف,ok,,0.41,pending
@@ -31,159 +31,159 @@ syl_alif,بَا,ب,ok,,0.51,pending
 word_alif,بَاب,باب,ok,,0.60,pending
 name_ba,بَاء,با,ok,,0.52,pending
 find_ba,أَيْنَ حَرْفُ الْبَاء؟,اين حرف الباء,ok,,1.28,pending
-syl_ba,بَ,با,ok,,0.64,pending
+syl_ba,بَ,,vowel-only,a F1=552 F2=1470 ok,0.44,pending
 word_ba,بَطَّة,بطه,ok,,0.44,pending
 syl_ba_a,بَ,,vowel-only,a F1=552 F2=1470 ok,0.44,pending
 syl_ba_i,بِ,ب,ok,i F1=334 F2=2119 ok,0.53,pending
 syl_ba_u,بُ,,vowel-only,u F1=360 F2=765 ok,0.65,pending
 name_ta,تَاء,تا,ok,,0.47,pending
-find_ta,أَيْنَ حَرْفُ التَّاء؟,اين حرف بطائي,review,,1.47,pending
-syl_ta,تُ,,review,,0.49,pending
+find_ta,أَيْنَ حَرْفُ التَّاء؟,اين حرف بالتاء,review,,1.43,pending
+syl_ta,تُ,دو,vowel-only,u F1=348 F2=1073 ok,0.39,pending
 word_ta,تُفَّاحَة,تفاحه,ok,,0.63,pending
 syl_ta_a,تَ,تا,ok,a F1=555 F2=1684 ok,0.63,pending
 syl_ta_i,تِ,,vowel-only,i F1=320 F2=2098 ok,0.55,pending
 syl_ta_u,تُ,دو,vowel-only,u F1=348 F2=1073 ok,0.39,pending
 name_tha,ثَاء,ثا,ok,,0.54,pending
-find_tha,أَيْنَ حَرْفُ الثَّاء؟,اين حرف الثائي,review,,1.53,pending
-syl_tha,ثَ,ثا,ok,,0.46,pending
-word_tha,ثَعْلَب,,review,,0.48,pending
+find_tha,أَيْنَ حَرْفُ الثَّاء؟,اين حرف الثاء,ok,,1.27,pending
+syl_tha,ثَ,ثا,ok,a F1=626 F2=1551 ok,0.42,pending
+word_tha,ثَعْلَب,ثعلب,ok,,0.64,pending
 syl_tha_a,ثَ,ثا,ok,a F1=626 F2=1551 ok,0.42,pending
 syl_tha_i,ثِ,,vowel-only,i F1=310 F2=2090 ok,0.54,pending
 syl_tha_u,ثُ,بثو,vowel-only,u F1=363 F2=938 ok,0.69,pending
 name_jim,جِيم,جيم,ok,,0.67,pending
 find_jim,أَيْنَ حَرْفُ الْجِيم؟,اين حرف الجيم,ok,,1.36,pending
-syl_jim,جَ,جاء,ok,,0.51,pending
+syl_jim,جَ,جاء,ok,a F1=537 F2=1703 ok,0.56,pending
 word_jim,جَمَل,جمل,ok,,0.63,pending
 syl_jim_a,جَ,جاء,ok,a F1=537 F2=1703 ok,0.56,pending
 syl_jim_i,جِ,جي,ok,i F1=320 F2=2146 ok,0.68,pending
 syl_jim_u,جُ,جو,ok,u F1=336 F2=1115 ok,0.54,pending
-name_ha,حَاء,في محاه,review,,0.84,pending
+name_ha,حَاء,حا,ok,,0.52,pending
 find_ha,أَيْنَ حَرْفُ الْحَاء؟,اين حرف الحاء,ok,,1.28,pending
-syl_ha,حِ,حي,ok,,0.42,pending
-word_ha,حِصَان,فحصي,review,,0.80,pending
+syl_ha,حِ,حي,ok,i F1=366 F2=2226 ok,0.41,pending
+word_ha,حِصَان,فحصان,review,,0.70,pending
 syl_ha_a,حَ,ح,ok,a F1=752 F2=1352 ok,0.41,pending
 syl_ha_i,حِ,حي,ok,i F1=366 F2=2226 ok,0.41,pending
 syl_ha_u,حُ,حو,ok,u F1=385 F2=792 ok,0.40,pending
 name_kha,خَاء,خا,ok,,0.53,pending
 find_kha,أَيْنَ حَرْفُ الْخَاء؟,اين حرف الخاء,ok,,1.34,pending
-syl_kha,خُ,تخو,review,,0.88,pending
+syl_kha,خُ,تخو,vowel-only,u F1=415 F2=819 ok,0.73,pending
 word_kha,خُبْز,خبز,ok,,0.54,pending
 syl_kha_a,خَ,,vowel-only,a F1=633 F2=1312 ok,0.51,pending
 syl_kha_i,خِ,في,vowel-only,i F1=387 F2=2002 ok,0.62,pending
-syl_kha_u,خُ,,vowel-only,u F1=421 F2=844 ok,0.70,pending
+syl_kha_u,خُ,تخو,vowel-only,u F1=415 F2=819 ok,0.73,pending
 name_dal,دَال,دال,ok,,0.65,pending
 find_dal,أَيْنَ حَرْفُ الدَّال؟,اين حرف الدال,ok,,1.41,pending
-syl_dal,دُ,,review,,0.52,pending
+syl_dal,دُ,دو,ok,u F1=331 F2=1062 ok,0.55,pending
 word_dal,دُبّ,دب,ok,,0.28,pending
 syl_dal_a,دَ,,vowel-only,a F1=503 F2=1743 ok,0.47,pending
 syl_dal_i,دِ,,vowel-only,i F1=331 F2=2124 ok,0.50,pending
 syl_dal_u,دُ,دو,ok,u F1=331 F2=1062 ok,0.55,pending
 name_dhal,ذَال,ذال,ok,,0.59,pending
-find_dhal,أَيْنَ حَرْفُ الذَّال؟,اين حرف الدعل,review,,1.33,pending
-syl_dhal,ذُ,,review,,0.56,pending
-word_dhal,ذُرَة,دوره,review,,0.51,pending
+find_dhal,أَيْنَ حَرْفُ الذَّال؟,اين حرف الظال,review,,1.24,pending
+syl_dhal,ذُ,,vowel-only,u F1=365 F2=849 ok,0.52,pending
+word_dhal,ذُرَة,ذره,ok,,0.45,pending
 syl_dhal_a,ذَ,,vowel-only,a F1=604 F2=1426 ok,0.51,pending
 syl_dhal_i,ذِ,,vowel-only,i F1=332 F2=2112 ok,0.52,pending
 syl_dhal_u,ذُ,,vowel-only,u F1=365 F2=849 ok,0.52,pending
-name_ra,رَاء,فنغا,review,,0.69,pending
+name_ra,رَاء,رائع,review,,0.47,pending
 find_ra,أَيْنَ حَرْفُ الرَّاء؟,اين حرف الراء,ok,,1.19,pending
-syl_ra,رُ,,review,,0.49,pending
+syl_ra,رُ,,vowel-only,u F1=364 F2=821 ok,0.56,pending
 word_ra,رُمَّان,رمان,ok,,1.04,pending
 syl_ra_a,رَ,,vowel-only,a F1=618 F2=1315 ok,0.51,pending
-syl_ra_i,رِ,,vowel-only,i F1=290 F2=2203 ok,0.69,pending
+syl_ra_i,رِ,في,vowel-only,i F1=390 F2=1842 ok,0.34,pending
 syl_ra_u,رُ,,vowel-only,u F1=364 F2=821 ok,0.56,pending
 name_zay,زَاي,زاي,ok,,0.66,pending
-find_zay,أَيْنَ حَرْفُ الزَّاي؟,اين حرف الزايه,review,,1.40,pending
-syl_zay,زَ,,review,,0.55,pending
+find_zay,أَيْنَ حَرْفُ الزَّاي؟,اين حرف زاي,ok,,1.41,pending
+syl_zay,زَ,زا,ok,a F1=556 F2=1574 ok,0.50,pending
 word_zay,زَهْرَة,زهره,ok,,0.58,pending
-syl_zay_a,زَ,,vowel-only,a F1=567 F2=1551 ok,0.71,pending
+syl_zay_a,زَ,زا,ok,a F1=556 F2=1574 ok,0.50,pending
 syl_zay_i,زِ,زي,ok,i F1=323 F2=2096 ok,0.66,pending
 syl_zay_u,زُ,زو,ok,u F1=335 F2=990 ok,0.71,pending
 name_sin,سِين,سين,ok,,0.59,pending
 find_sin,أَيْنَ حَرْفُ السِّين؟,اين حرف سين,ok,,1.33,pending
-syl_sin,سَ,,review,,0.41,pending
-word_sin,سَيَّارَة,في سياره,review,,0.87,pending
-syl_sin_a,سَ,,vowel-only,a F1=548 F2=1661 ok,0.39,pending
-syl_sin_i,سِ,انظر الي الحرث,vowel-only,i F1=332 F2=2188 ok,0.64,pending
+syl_sin,سَ,,vowel-only,a F1=579 F2=1627 ok,0.43,pending
+word_sin,سَيَّارَة,سياره,ok,,0.80,pending
+syl_sin_a,سَ,,vowel-only,a F1=579 F2=1627 ok,0.43,pending
+syl_sin_i,سِ,,vowel-only,i F1=313 F2=2165 ok,0.56,pending
 syl_sin_u,سُ,سو,ok,u F1=336 F2=856 ok,0.60,pending
 name_shin,شِين,فوق شين,review,,0.97,pending
 find_shin,أَيْنَ حَرْفُ الشِّين؟,اين حرف الشين,ok,,1.40,pending
-syl_shin,شَ,شا,ok,,0.62,pending
+syl_shin,شَ,شا,ok,a F1=530 F2=1776 ok,0.57,pending
 word_shin,شَمْس,شمس,ok,,0.48,pending
 syl_shin_a,شَ,شا,ok,a F1=530 F2=1776 ok,0.57,pending
 syl_shin_i,شِ,شي,ok,i F1=322 F2=2130 ok,0.67,pending
 syl_shin_u,شُ,شو,ok,u F1=339 F2=1040 ok,0.55,pending
-name_sad,صَاد,في صاد,review,,0.71,pending
+name_sad,صَاد,صاد,ok,,0.64,pending
 find_sad,أَيْنَ حَرْفُ الصَّاد؟,اين حرف صاد,ok,,1.37,pending
-syl_sad,صَ,,review,,0.48,pending
-word_sad,صَقْر,فنصق,review,,0.64,pending
+syl_sad,صَ,,vowel-only,a F1=596 F2=1215 ok,0.47,pending
+word_sad,صَقْر,سقر,review,,0.64,pending
 syl_sad_a,صَ,,vowel-only,a F1=596 F2=1215 ok,0.47,pending
-syl_sad_i,صِ,في,vowel-only,i F1=326 F2=2153 ok,0.57,pending
-syl_sad_u,صُ,انظر الي الحرث,vowel-only,u F1=429 F2=989 ok,0.56,pending
-name_dad,ضَاد,بعد,review,,0.42,pending
-find_dad,أَيْنَ حَرْفُ الضَّاد؟,اين حرف الثاد,review,,1.37,pending
-syl_dad,ضِ,,review,,0.63,pending
-word_dad,ضِفْدَع,,review,,0.32,pending
+syl_sad_i,صِ,,vowel-only,i F1=365 F2=2032 ok,0.57,pending
+syl_sad_u,صُ,انظر الي الحرص,vowel-only,u F1=417 F2=975 ok,0.53,pending
+name_dad,ضَاد,ضاد,ok,,0.53,pending
+find_dad,أَيْنَ حَرْفُ الضَّاد؟,اين حرف الطاد,review,,1.25,pending
+syl_dad,ضِ,,vowel-only,i F1=346 F2=2026 ok,0.47,pending
+word_dad,ضِفْدَع,ذفدا,review,,0.60,pending
 syl_dad_a,ضَ,,vowel-only,a F1=598 F2=1175 ok,0.62,pending
-syl_dad_i,ضِ,,vowel-only,i F1=324 F2=2122 ok,0.68,pending
+syl_dad_i,ضِ,,vowel-only,i F1=346 F2=2026 ok,0.47,pending
 syl_dad_u,ضُ,,vowel-only,u F1=356 F2=784 ok,0.62,pending
-name_tah,طَاء,طاقه,review,,0.46,pending
-find_tah,أَيْنَ حَرْفُ الطَّاء؟,اين حرف طائق,review,,1.45,pending
+name_tah,طَاء,طا,ok,,0.40,pending
+find_tah,أَيْنَ حَرْفُ الطَّاء؟,اي نحرف وطا,review,,1.49,pending
 syl_tah,طَا,,review,,0.61,pending
 word_tah,طَائِرَة,طائره,ok,,0.57,pending
 syl_tah_a,طَ,,vowel-only,a F1=643 F2=1178 ok,0.42,pending
 syl_tah_i,طِ,,vowel-only,i F1=340 F2=2040 ok,0.39,pending
 syl_tah_u,طُ,طول,ok,u F1=390 F2=997 ok,0.45,pending
-name_zah,ظَاء,,review,,0.43,pending
-find_zah,أَيْنَ حَرْفُ الظَّاء؟,اين حرف وضائد,review,,1.40,pending
-syl_zah,ظَ,,review,,0.54,pending
+name_zah,ظَاء,,review,,0.40,pending
+find_zah,أَيْنَ حَرْفُ الظَّاء؟,اي نحرف بقاء,review,,1.15,pending
+syl_zah,ظَ,,vowel-only,a F1=649 F2=1244 ok,0.58,pending
 word_zah,ظَرْف,ضرف,review,,0.36,pending
 syl_zah_a,ظَ,,vowel-only,a F1=649 F2=1244 ok,0.58,pending
 syl_zah_i,ظِ,ب,vowel-only,i F1=316 F2=2057 ok,0.51,pending
 syl_zah_u,ظُ,,vowel-only,u F1=343 F2=755 ok,0.51,pending
-name_ayn,عَيْن,فون عن,review,,0.62,pending
+name_ayn,عَيْن,فن عنن,review,,0.60,pending
 find_ayn,أَيْنَ حَرْفُ الْعَيْن؟,اين حرف العين,ok,,1.27,pending
-syl_ayn,عِ,,review,,0.56,pending
-word_ayn,عِنَب,فون عينب,review,,0.99,pending
+syl_ayn,عِ,,vowel-only,i F1=382 F2=2119 ok,0.42,pending
+word_ayn,عِنَب,عنب,ok,,0.57,pending
 syl_ayn_a,عَ,,review,بلا وقفة,0.30,pending
-syl_ayn_i,عِ,في عي,vowel-only,i F1=363 F2=2116 ok,0.64,pending
+syl_ayn_i,عِ,,vowel-only,i F1=382 F2=2119 ok,0.42,pending
 syl_ayn_u,عُ,,vowel-only,u F1=413 F2=837 ok,0.41,pending
-name_ghayn,غَيْن,في غن,review,,1.11,pending
+name_ghayn,غَيْن,غين,ok,,0.59,pending
 find_ghayn,أَيْنَ حَرْفُ الْغَيْن؟,اين حرف الغين,ok,,1.39,pending
-syl_ghayn,غَ,تغا,review,,0.78,pending
+syl_ghayn,غَ,,vowel-only,a F1=629 F2=1255 ok,0.62,pending
 word_ghayn,غَزَال,غزال,ok,,0.83,pending
-syl_ghayn_a,غَ,تغاه,vowel-only,a F1=603 F2=1264 ok,0.67,pending
-syl_ghayn_i,غِ,,vowel-only,i F1=381 F2=1850 ok,0.67,pending
+syl_ghayn_a,غَ,,vowel-only,a F1=629 F2=1255 ok,0.62,pending
+syl_ghayn_i,غِ,,vowel-only,i F1=394 F2=1970 ok,0.38,pending
 syl_ghayn_u,غُ,,vowel-only,u F1=378 F2=772 ok,0.47,pending
-name_fa,فَاء,,review,,0.48,pending
+name_fa,فَاء,ف,ok,,0.48,pending
 find_fa,أَيْنَ حَرْفُ الْفَاء؟,اين حرف الفاء,ok,,1.22,pending
-syl_fa,فَ,,review,,0.41,pending
+syl_fa,فَ,ف,ok,a F1=632 F2=1350 ok,0.63,pending
 word_fa,فَرَس,فرس,ok,,0.59,pending
 syl_fa_a,فَ,ف,ok,a F1=632 F2=1350 ok,0.63,pending
 syl_fa_i,فِ,في,ok,i F1=328 F2=1991 ok,0.37,pending
 syl_fa_u,فُ,في,ok,u F1=353 F2=834 ok,0.40,pending
 name_qaf,قَاف,قاف,ok,,0.38,pending
-find_qaf,أَيْنَ حَرْفُ الْقَاف؟,اين حرف القافه,review,,1.23,pending
-syl_qaf,قَ,,review,,0.46,pending
+find_qaf,أَيْنَ حَرْفُ الْقَاف؟,اين حرف القافه,review,,1.20,pending
+syl_qaf,قَ,قا,ok,a F1=647 F2=1267 ok,0.48,pending
 word_qaf,قَمَر,قمر,ok,,0.55,pending
 syl_qaf_a,قَ,قا,ok,a F1=647 F2=1267 ok,0.48,pending
 syl_qaf_i,قِ,,vowel-only,i F1=368 F2=2086 ok,0.49,pending
 syl_qaf_u,قُ,قو,ok,u F1=398 F2=825 ok,0.38,pending
 name_kaf,كَاف,كاف,ok,,0.36,pending
 find_kaf,أَيْنَ حَرْفُ الْكَاف؟,اين حرف الكاف,ok,,1.46,pending
-syl_kaf,كُ,كو,ok,,0.45,pending
-word_kaf,كُرَة,كوره,review,,0.47,pending
+syl_kaf,كُ,كو,ok,u F1=367 F2=779 ok,0.57,pending
+word_kaf,كُرَة,كره,ok,,0.40,pending
 syl_kaf_a,كَ,ك,ok,a F1=599 F2=1528 ok,0.43,pending
 syl_kaf_i,كِ,كي,ok,i F1=324 F2=2197 ok,0.35,pending
 syl_kaf_u,كُ,كو,ok,u F1=367 F2=779 ok,0.57,pending
 name_lam,لَام,لام,ok,,0.56,pending
 find_lam,أَيْنَ حَرْفُ اللَّام؟,اين حرف اللام,ok,,1.30,pending
-syl_lam,لَيْ,تلي,review,,0.82,pending
+syl_lam,لَيْ,لي,ok,,0.52,pending
 word_lam,لَيْمُون,ليمون,ok,,0.79,pending
 syl_lam_a,لَ,لا,ok,a F1=561 F2=1644 ok,0.48,pending
 syl_lam_i,لِ,,vowel-only,i F1=324 F2=2066 ok,0.52,pending
-syl_lam_u,لُ,,vowel-only,u F1=331 F2=726 ok,0.68,pending
-name_mim,مِيم,في مين,review,,1.00,pending
+syl_lam_u,لُ,,vowel-only,u F1=351 F2=1110 ok,0.60,pending
+name_mim,مِيم,ميم,ok,,0.61,pending
 find_mim,أَيْنَ حَرْفُ الْمِيم؟,اين حرف الميم,ok,,1.29,pending
 syl_mim,مَوْ,مو,ok,,0.64,pending
 word_mim,مَوْز,موز,ok,,0.61,pending
@@ -191,31 +191,31 @@ syl_mim_a,مَ,ما,ok,a F1=617 F2=1373 ok,0.41,pending
 syl_mim_i,مِ,مي,ok,i F1=347 F2=2159 ok,0.48,pending
 syl_mim_u,مُ,مو,ok,u F1=358 F2=820 ok,0.58,pending
 name_nun,نُون,نون,ok,,0.57,pending
-find_nun,أَيْنَ حَرْفُ النُّون؟,اين حرف نون,review,,1.18,pending
+find_nun,أَيْنَ حَرْفُ النُّون؟,اين حرف نون,ok,,1.14,pending
 syl_nun,نَجْ,نج,ok,,0.51,pending
-word_nun,نَجْمَة,,review,بلا وقفة,0.91,pending
+word_nun,نَجْمَة,نجمه,ok,,0.57,pending
 syl_nun_a,نَ,,vowel-only,a F1=643 F2=1701 ok,0.54,pending
-syl_nun_i,نِ,تمي,review,i F1=326 F2=789 no,0.58,pending
-syl_nun_u,نُ,تلنو,vowel-only,u F1=347 F2=834 ok,0.62,pending
+syl_nun_i,نِ,تمي,review,i F1=326 F2=777 no,0.57,pending
+syl_nun_u,نُ,,vowel-only,u F1=387 F2=841 ok,0.68,pending
 name_haa,هَاء,ه,ok,,0.45,pending
-find_haa,أَيْنَ حَرْفُ الْهَاء؟,اين حرف الها,review,,1.27,pending
-syl_haa,هِ,,review,بلا وقفة,0.30,pending
+find_haa,أَيْنَ حَرْفُ الْهَاء؟,اين حرف الها,review,,1.31,pending
+syl_haa,هِ,,vowel-only,i F1=299 F2=2194 ok,0.75,pending
 word_haa,هِلَال,هلال,ok,,0.77,pending
 syl_haa_a,هَ,,vowel-only,a F1=668 F2=1504 ok,0.57,pending
-syl_haa_i,هِ,,vowel-only,i F1=289 F2=2191 ok,0.72,pending
+syl_haa_i,هِ,,vowel-only,i F1=299 F2=2194 ok,0.75,pending
 syl_haa_u,هُ,هو,ok,u F1=355 F2=738 ok,0.64,pending
 name_waw,وَاو,ووهوووووو,review,,0.53,pending
-find_waw,أَيْنَ حَرْفُ الْوَاو؟,اين الحرف الوام,review,,1.30,pending
-syl_waw,وَرْ,وره,ok,,0.76,pending
+find_waw,أَيْنَ حَرْفُ الْوَاو؟,اين حرف الواو,ok,,1.41,pending
+syl_waw,وَرْ,ورر,ok,,0.53,pending
 word_waw,وَرْدَة,ورده,ok,,0.60,pending
 syl_waw_a,وَ,,vowel-only,a F1=500 F2=1026 ok,0.56,pending
 syl_waw_i,وِ,و,ok,i F1=324 F2=1900 ok,0.58,pending
 syl_waw_u,وُ,,vowel-only,u F1=365 F2=740 ok,0.62,pending
-long_waw,نُو، نُور,فنول نور,review,,0.74,pending
+long_waw,نُو، نُور,نون نور,review,,1.09,pending
 name_ya,يَاء,يا,ok,,0.49,pending
 find_ya,أَيْنَ حَرْفُ الْيَاء؟,اين حرف الياء,ok,,1.38,pending
-syl_ya,يَ,يا,ok,,0.61,pending
-word_ya,يَد,,review,,0.35,pending
+syl_ya,يَ,يا,ok,a F1=519 F2=1843 ok,0.56,pending
+word_ya,يَد,يد,ok,,0.40,pending
 syl_ya_a,يَ,يا,ok,a F1=519 F2=1843 ok,0.56,pending
 syl_ya_i,يِ,,vowel-only,i F1=276 F2=2182 ok,0.45,pending
 syl_ya_u,يُ,,vowel-only,u F1=350 F2=1061 ok,0.58,pending

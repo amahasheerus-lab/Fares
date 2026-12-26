@@ -21,11 +21,12 @@
             </intent-filter>
         </activity>
 
-        <!-- لا نستعمل الإيموجي، فلا حاجة إلى طلب خطه من خدمات Google. -->
+        <!-- لا نستعمل الإيموجي، فلا حاجة إلى طلب خطه من خدمات Google. الصنف من مكتبة غير مباشرة لا يراها lint. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"
             android:exported="false"
+            tools:ignore="MissingClass"
             tools:node="merge">
             <meta-data
                 android:name="androidx.emoji2.text.EmojiCompatInitializer"
