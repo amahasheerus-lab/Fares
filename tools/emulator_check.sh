@@ -15,11 +15,49 @@ adb shell wm size >> device-out/info.txt
 adb install -r "$apk"
 adb install -r "$test_apk"
 
-adb shell am instrument -w "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee device-out/instrumentation.txt
+run="$pkg.test/androidx.test.runner.AndroidJUnitRunner"
+
+# عند العلوق: ما الذي ينتظره كل خيط؟ تُطبع في السجل نفسه لأن المهلة وحدها لا تشرح السبب.
+explain_hang() {
+  echo "HANG: $1"
+  adb logcat -d -t 150 > device-out/hang-logcat.txt || true
+  adb root > /dev/null 2>&1 || true
+  timeout 20 adb wait-for-device || true
+  pid=$(adb shell pidof "$pkg" | tr -d '\r')
+  timeout 40 adb shell debuggerd -j "$pid" > device-out/hang-threads.txt 2>&1 || true
+  for t in main Instr; do grep -m1 -A45 "^\"$t" device-out/hang-threads.txt || true; done
+  tail -60 device-out/hang-logcat.txt
+}
+
+# device_test ملف الناتج، المهلة بالثواني، ثم خيارات التشغيل.
+device_test() {
+  local out="$1" limit="$2"; shift 2
+  adb shell am instrument -w "$@" "$run" > "$out" 2>&1 &
+  local job=$! waited=0
+  while kill -0 "$job" 2> /dev/null; do
+    if [ "$waited" -ge "$limit" ]; then
+      cat "$out"
+      explain_hang "$out بعد $limit ثانية"
+      kill "$job" || true
+      return 1
+    fi
+    sleep 1
+    waited=$((waited + 1))
+  done
+  cat "$out"
+}
+
+device_test device-out/instrumentation.txt 180
 # قبل الحكم وقبل pm clear الذي يمسح اللقطات.
 adb pull "/sdcard/Android/data/$pkg/files/shots" device-out/shots || true
 adb logcat -d -s AndroidRuntime:E Fares:W > device-out/errors.txt
 grep -q '^OK (' device-out/instrumentation.txt
+
+# الدوران أهم حالة لحفظ عمل الطفل وقد علق مرتين على التابلت، فيُكرر للتأكد من ثباته.
+for i in 1 2 3 4 5 6; do
+  device_test "device-out/rotation-$i.txt" 60 -e class com.amahasheeruslab.hurooffares.DeviceTest#rotationKeepsHalfStrokeAndDoesNotDoubleCredit
+  grep -q '^OK (' "device-out/rotation-$i.txt"
+done
 
 adb shell pm clear "$pkg"
 for i in 1 2 3 4 5; do
